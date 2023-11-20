@@ -3,7 +3,7 @@ FLAGS = -Wall -Wextra -Werror
 NAME = fdf
 BONUS = 
 LIBFT_SRCS = $(wildcard src/libft/*.c)
-INCLUDES = includes
+INCLUDES = -I/includes -Imlx
 OBJS = $(SRC:.c=.o)
 BONUS_OBJS = $(BONUS:.c=.o)
 SRC = main.c $(LIBFT_SRCS)
@@ -11,13 +11,13 @@ SRC = main.c $(LIBFT_SRCS)
 all: $(NAME)
 
 .c.o:
-	$(CC) $(FLAGS) -c $< -o $(<:.c=.o) -I $(INCLUDES)
+	$(CC) $(FLAGS) -c $< -o $(<:.c=.o) $(INCLUDES)
 
 $(NAME): $(OBJS)
-	$(CC) $(FLAGS) $(OBJS) -o $(NAME)
+	$(CC) $(FLAGS) $(OBJS) -lm -Lmlx -lmlx -framework OpenGL -framework AppKit -o $(NAME)
 
 bonus: $(OBJS) $(BONUS_OBJS)
-	$(CC) $(FLAGS) $(OBJS) $(BONUS_OBJS) -o $(NAME)
+	$(CC) $(FLAGS) $(OBJS) $(BONUS_OBJS) -lm -o $(NAME)
 
 clean: 
 	rm -f $(OBJS) $(BONUS_OBJS)

@@ -6,14 +6,15 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:06 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/11/20 11:25:32 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/11/20 14:49:39 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FDF_H
 # define FDF_H
 
-# include <unistd.h>
+# include <math.h>
+# include "../mlx/mlx.h"
 # include "libft.h"
 
 #endif
