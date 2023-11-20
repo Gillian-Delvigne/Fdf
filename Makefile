@@ -1,0 +1,30 @@
+CC = gcc
+FLAGS = -Wall -Wextra -Werror
+NAME = fdf
+BONUS = 
+LIBFT_SRCS = $(wildcard src/libft/*.c)
+INCLUDES = includes
+OBJS = $(SRC:.c=.o)
+BONUS_OBJS = $(BONUS:.c=.o)
+SRC = main.c $(LIBFT_SRCS)
+
+all: $(NAME)
+
+.c.o:
+	$(CC) $(FLAGS) -c $< -o $(<:.c=.o) -I $(INCLUDES)
+
+$(NAME): $(OBJS)
+	$(CC) $(FLAGS) $(OBJS) -o $(NAME)
+
+bonus: $(OBJS) $(BONUS_OBJS)
+	$(CC) $(FLAGS) $(OBJS) $(BONUS_OBJS) -o $(NAME)
+
+clean: 
+	rm -f $(OBJS) $(BONUS_OBJS)
+
+fclean: clean
+	rm -f $(NAME)
+
+re: fclean all
+
+.PHONY: all bonus clean fclean re
