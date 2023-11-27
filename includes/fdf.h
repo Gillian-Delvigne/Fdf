@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:06 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/11/24 15:07:28 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/11/27 10:35:25 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,10 +20,9 @@
 # include "../mlx/mlx.h"
 # include "libft.h"
 
-# define WIDTH 1200
-# define HEIGHT 620
-
-enum {
+enum e_macros {
+	WIDTH = 1200,
+	HEIGHT = 620,
 	ON_KEYDOWN = 2,
 	ON_KEYUP = 3,
 	ON_MOUSEDOWN = 4,
@@ -39,5 +38,7 @@ typedef struct s_mlx_data
 	void	*mlx;
 	void	*win;
 }	t_mlx_data;
+
+int	ft_arr_len(char **arr);
 
 #endif

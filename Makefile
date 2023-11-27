@@ -6,15 +6,16 @@ LIBFT_SRCS = $(wildcard src/libft/*.c)
 INCLUDES = -I/includes -Imlx
 OBJS = $(SRC:.c=.o)
 BONUS_OBJS = $(BONUS:.c=.o)
-SRC = main.c $(LIBFT_SRCS)
+SRC = main.c $(LIBFT_SRCS) src/ft_arr_len.c
 
 all: $(NAME)
 
 .c.o:
-	$(CC) $(FLAGS) -c $< -o $(<:.c=.o) $(INCLUDES)
+	@$(CC) $(FLAGS) -c $< -o $(<:.c=.o) $(INCLUDES)
 
 $(NAME): $(OBJS)
-	$(CC) $(FLAGS) $(OBJS) -lm -Lmlx -lmlx -framework OpenGL -framework AppKit -o $(NAME)
+	@$(CC) $(FLAGS) $(OBJS) -lm -Lmlx -lmlx -framework OpenGL -framework AppKit -o $(NAME)
+	@echo compilation success
 
 bonus: $(OBJS) $(BONUS_OBJS)
 	$(CC) $(FLAGS) $(OBJS) $(BONUS_OBJS) -lm -o $(NAME)
