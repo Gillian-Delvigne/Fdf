@@ -2,7 +2,7 @@ CC = gcc
 FLAGS = -Wall -Wextra -Werror
 NAME = fdf
 BONUS = 
-LIBFT_SRCS = $(wildcard src/libft/*.c)
+LIBFT_SRCS = $(wildcard src/libft/*.c) # WARNING remove/change wildcard before submission
 INCLUDES = -I/includes -Imlx
 OBJS = $(SRC:.c=.o)
 BONUS_OBJS = $(BONUS:.c=.o)
