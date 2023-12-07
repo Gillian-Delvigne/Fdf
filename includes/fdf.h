@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:06 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/11/27 10:35:25 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/12/07 15:29:31 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,8 @@
 # include "libft.h"
 
 enum e_macros {
-	WIDTH = 1200,
-	HEIGHT = 620,
+	WIN_WIDTH = 1200,
+	WIN_HEIGHT = 620,
 	ON_KEYDOWN = 2,
 	ON_KEYUP = 3,
 	ON_MOUSEDOWN = 4,
@@ -33,10 +33,20 @@ enum e_macros {
 	ESC = 53
 };
 
+typedef struct s_img
+{
+	void	*mlx_img;
+	char	*addr;
+	int		bpp;
+	int		line_len;
+	int		endian;
+}	t_img;
+
 typedef struct s_mlx_data
 {
 	void	*mlx;
 	void	*win;
+	t_img	img;
 }	t_mlx_data;
 
 int	ft_arr_len(char **arr);
