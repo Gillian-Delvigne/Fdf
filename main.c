@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:12 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/07 17:21:07 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/12/08 13:15:16 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,12 +63,38 @@ void	img_pix_put(t_img *img, int x, int y, int color)
     *(int *)pixel = color;
 }
 
+// Draw the map on the image (TEST : all pixels will be in the same place : center of the screen for now)
+int	map_to_img(t_mlx_data *data)
+{
+	int y;
+	int x;
+
+	y = 0;
+	while(data->map[y])
+	{
+		x = 0;
+		while (data->map[y][x])
+		{
+			img_pix_put(&(data->img), WIN_WIDTH/2,  WIN_HEIGHT/2, 0xFFFFFF);
+			x++;
+		}
+		y++;
+	}
+	return (EXIT_SUCCESS);
+}
+
+	
+
 int	draw(t_mlx_data *data)
 {
 	if (!data->win)
 		return (EXIT_FAILURE);
-	// Put a pixel on the image
-	img_pix_put(&(data->img), WIN_WIDTH/2,  WIN_HEIGHT/2, 0xFFFFFF);
+	
+	// Put map on the image (NOT WORKING)
+	map_to_img(data);
+	
+	// put one pixel on the image => OK
+	//img_pix_put(&(data->img), WIN_WIDTH/2,  WIN_HEIGHT/2, 0xFFFFFF);
 		
 	// Put image to window
 	mlx_put_image_to_window(data->mlx, data->win, data->img.mlx_img, 0, 0);
@@ -87,16 +113,13 @@ int	main(int argc, char const *argv[])
 	int			fd;
 	char		*line;
 	char		**values;
-	int			**map;
-	//int			x;
+	int			x;
 	int			y;
-	int			z;
 	int			cols;
 	size_t 		bytes_read;
 	char 		buffer;
 	int 		rows;
 
-	//x = 0;
 	// If argument number is ok
 	if (argc == 2)
 	{
@@ -126,12 +149,12 @@ int	main(int argc, char const *argv[])
 		}
 		close(fd);
 		// Memory allocation for the matrix (rows)
-		map = (int **)malloc((rows - 1) * sizeof(int *));
-		if (!map)
+		data.map = (int **)malloc((rows - 1) * sizeof(int *));
+		if (!data.map)
 			return (0);
 		
 		// Parse file to extract each value and convert it to integer
-		z = 0;
+		y = 0;
 		fd = open(argv[1], O_RDONLY);
 		if (fd == -1)
 			return (ft_printf("%s", strerror(errno)));	
@@ -145,16 +168,16 @@ int	main(int argc, char const *argv[])
 			}
 			values = ft_split(line, ' ');
 			cols = ft_arr_len(values);
-			map[z] = (int *)malloc(cols * sizeof(int));
-			if (!map[z])
+			data.map[y] = (int *)malloc(cols * sizeof(int));
+			if (!data.map[y])
 				return (0);
-			y = 0;
-			while (values[y])
+			x = 0;
+			while (values[x])
 			{
-				map[z][y] = ft_atoi(values[y]);
-				y++;	
+				data.map[y][x] = ft_atoi(values[x]);
+				x++;	
 			}
-			z++;
+			y++;
 		}
 		free(line);
 		free_values(values);
