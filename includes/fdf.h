@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:06 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/08 11:52:01 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/12/08 15:40:55 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,11 +42,18 @@ typedef struct s_img
 	int		endian;
 }	t_img;
 
+typedef struct s_map
+{
+	int	**mtx;
+	int	rows;
+	int	cols;
+}	t_map;
+
 typedef struct s_mlx_data
 {
 	void	*mlx;
 	void	*win;
-	int		**map;
+	t_map	map;
 	t_img	img;
 }	t_mlx_data;
 
