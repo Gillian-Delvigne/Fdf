@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:12 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/08 16:07:32 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/12/11 22:00:13 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,65 +63,88 @@ void	img_pix_put(t_img *img, int x, int y, int color)
     *(int *)pixel = color;
 }
 
-// Draw the map on the image (TEST : all pixels will be in the same place : center of the screen for now)
-// int	map_to_img(t_mlx_data *data)
-// {
-// 	int y;
-// 	int x;
-
-// 	y = 0;
-// 	while(data->map[y])
-// 	{
-// 		x = 0;
-// 		while (data->map[y][x])
-// 		{
-// 			//printf("%d\n", data->map[y][x]);
-// 			img_pix_put(&(data->img), 10, 10, 0xFFFFFF);
-// 			x++;
-// 		}
-// 		y++;
-// 	}
-// 	return (EXIT_SUCCESS);
-// }
-
-int	draw(t_mlx_data *data)
+int	check_coordinates(int x, int y)
 {
-	if (!data->win)
-		return (EXIT_FAILURE);
-	
-	//Put map on the image (NOT WORKING)
-	//map_to_img(data);
-	
-		int y;
-	int x;
+	if ((x >= 0 && x <= WIN_WIDTH) && (y >= 0 && y <= WIN_HEIGHT))
+		return (EXIT_SUCCESS);
+	return (EXIT_FAILURE);
+}
 
+// Bresenham algorithm to draw lines
+int draw_line(t_mlx_data *data, int beginX, int beginY, int endX, int endY, int color)
+{
+    double	deltaX;
+    double	deltaY;
+	int 	steps;
+	double	xIncrement;
+	double	yIncrement;
+	double	pixelX;
+    double	pixelY;
+	int		i;
+	
+	deltaX = endX - beginX;
+	deltaY = endY - beginY;
+	if (abs((int)deltaX) > abs((int)deltaY))
+		steps = abs((int)deltaX);
+	else 
+		steps = abs((int)deltaY);
+	xIncrement = deltaX / (double)steps;
+    yIncrement = deltaY / (double)steps;
+	pixelX = beginX;
+	pixelY = beginY;
+	i = 0;
+    while (i <= steps)
+    {
+        img_pix_put(&(data->img), (int)pixelX, (int)pixelY, color);
+        pixelX += xIncrement;
+        pixelY += yIncrement;
+		i++;
+    }
+    return (0);
+}
+
+// Draw the map on the image
+int	map_to_img(t_mlx_data *data)
+{
+	int y;
+	int x;
+	int paddingX;
+	int paddingY;
+	int pixelX;
+	int pixelY;
+
+	paddingX = (WIN_WIDTH / data->map.cols) / 2;
+	paddingY = (WIN_HEIGHT / data->map.rows) / 2;
 	y = 0;
 	while(y < data->map.rows)
 	{
 		x = 0;
 		while (x < data->map.cols)
 		{
-			//printf("%d\n", data->map[y][x]);
-			img_pix_put(&(data->img), x * 20, y * 20, 0xFFFFFF);
+			pixelY = (y * paddingY) + (WIN_HEIGHT / 2) - ((data->map.rows / 2) * paddingY);
+			pixelX = (x * paddingX) + (WIN_WIDTH / 2) - ((data->map.cols / 2) * paddingX);
+			if (y < data->map.rows - 1)
+				draw_line(data, pixelX, pixelY, pixelX, pixelY + paddingY, 0xFFFFFF);
+			if (x < data->map.cols - 1)
+				draw_line(data, pixelX, pixelY, pixelX + paddingX, pixelY, 0xFFFFFF);
 			x++;
 		}
 		y++;
-	}
+	}	
+	return (EXIT_SUCCESS);
+}
 
+int	draw(t_mlx_data *data)
+{
+	if (!data->win)
+		return (EXIT_FAILURE);
 	
-	// put one pixel on the image => OK
-	//img_pix_put(&(data->img), data->map[5][5], data->map[5][5], 0xFFFFFF);
-	//img_pix_put(&(data->img), WIN_WIDTH/2,  WIN_HEIGHT/2, 0xFFFFFF);
-		
+	// Put map on the image
+	map_to_img(data);
+
 	// Put image to window
 	mlx_put_image_to_window(data->mlx, data->win, data->img.mlx_img, 0, 0);
 	return (EXIT_SUCCESS);
-}
-int	check_coordinates(int x, int y)
-{
-	if ((x > 0 && x <= WIN_WIDTH) && y > 0 && y <= WIN_HEIGHT)
-		return (EXIT_SUCCESS);
-	return (EXIT_FAILURE);
 }
 
 int	main(int argc, char const *argv[])
@@ -182,9 +205,9 @@ int	main(int argc, char const *argv[])
 				free(line);
 				break ;
 			}
+			line[ft_strlen(line) - 1] = '\0';
 			values = ft_split(line, ' ');
-			data.map.cols = ft_arr_len(values) - 1;
-		
+			data.map.cols = ft_arr_len(values);
 			data.map.mtx[y] = (int *)malloc(data.map.cols * sizeof(int));
 			if (!data.map.mtx[y])
 				return (0);
@@ -192,7 +215,7 @@ int	main(int argc, char const *argv[])
 			while (x < data.map.cols)
 			{
 				data.map.mtx[y][x] = ft_atoi(values[x]);
-				x++;	
+				x++;
 			}
 			y++;
 		}

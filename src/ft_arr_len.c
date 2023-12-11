@@ -6,9 +6,11 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/27 10:15:12 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/08 15:36:00 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/12/11 13:53:37 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include <stddef.h>
 
 int	ft_arr_len(char **arr)
 {
@@ -17,7 +19,7 @@ int	ft_arr_len(char **arr)
 	y = 0;
 	if (arr)
 	{
-		while (arr[y])
+		while (arr[y] != NULL)
 			y++;
 	}
 	return (y);
