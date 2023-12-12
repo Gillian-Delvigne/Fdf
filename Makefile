@@ -1,5 +1,5 @@
 CC = gcc
-FLAGS = -Wall -Wextra -Werror
+FLAGS = -Wall -Wextra -Werror -O3
 NAME = fdf
 BONUS = 
 LIBFT_SRCS = $(wildcard src/libft/*.c) # WARNING remove/change wildcard before submission
@@ -14,7 +14,7 @@ all: $(NAME)
 	@$(CC) $(FLAGS) -c $< -o $(<:.c=.o) $(INCLUDES)
 
 $(NAME): $(OBJS)
-	@$(CC) $(FLAGS) $(OBJS) -lm -Lmlx_home -lmlx -framework OpenGL -framework AppKit -o $(NAME)
+	@$(CC) $(FLAGS) $(OBJS) -lm -Lmlx_school -lmlx -framework OpenGL -framework AppKit -o $(NAME)
 	@echo compilation success
 
 bonus: $(OBJS) $(BONUS_OBJS)

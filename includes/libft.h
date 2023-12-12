@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/10/12 14:34:24 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/11/20 11:23:28 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/12/12 16:07:22 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,7 +97,7 @@ char	*free_elem(char **elem1, char **elem2);
 # define HEX_BASE_UP "0123456789ABCDEF"
 
 # ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 42
+#  define BUFFER_SIZE 1024
 # endif
 
 #endif

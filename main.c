@@ -6,11 +6,18 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:12 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/11 22:00:13 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/12/12 16:12:28 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/fdf.h"
+
+int	ft_abs(int nb)
+{
+	if (nb < 0)
+		nb *= -1;
+	return (nb);
+}
 
 static void	*free_values(char **values)
 {
@@ -70,6 +77,12 @@ int	check_coordinates(int x, int y)
 	return (EXIT_FAILURE);
 }
 
+void	project_isometric(int *pixelX, int *pixelY, int x, int y, int z) 
+{
+    *pixelX = (x - y) * cos(30 * M_PI / 180);
+    *pixelY = (x + y) * sin(30 * M_PI / 180) - z;
+}
+
 // Bresenham algorithm to draw lines
 int draw_line(t_mlx_data *data, int beginX, int beginY, int endX, int endY, int color)
 {
@@ -84,10 +97,10 @@ int draw_line(t_mlx_data *data, int beginX, int beginY, int endX, int endY, int 
 	
 	deltaX = endX - beginX;
 	deltaY = endY - beginY;
-	if (abs((int)deltaX) > abs((int)deltaY))
-		steps = abs((int)deltaX);
+	if (ft_abs((int)deltaX) > ft_abs((int)deltaY))
+		steps = ft_abs((int)deltaX);
 	else 
-		steps = abs((int)deltaY);
+		steps = ft_abs((int)deltaY);
 	xIncrement = deltaX / (double)steps;
     yIncrement = deltaY / (double)steps;
 	pixelX = beginX;
@@ -103,35 +116,48 @@ int draw_line(t_mlx_data *data, int beginX, int beginY, int endX, int endY, int 
     return (0);
 }
 
-// Draw the map on the image
-int	map_to_img(t_mlx_data *data)
-{
-	int y;
-	int x;
-	int paddingX;
-	int paddingY;
-	int pixelX;
-	int pixelY;
 
-	paddingX = (WIN_WIDTH / data->map.cols) / 2;
-	paddingY = (WIN_HEIGHT / data->map.rows) / 2;
-	y = 0;
-	while(y < data->map.rows)
-	{
-		x = 0;
-		while (x < data->map.cols)
-		{
-			pixelY = (y * paddingY) + (WIN_HEIGHT / 2) - ((data->map.rows / 2) * paddingY);
-			pixelX = (x * paddingX) + (WIN_WIDTH / 2) - ((data->map.cols / 2) * paddingX);
-			if (y < data->map.rows - 1)
-				draw_line(data, pixelX, pixelY, pixelX, pixelY + paddingY, 0xFFFFFF);
-			if (x < data->map.cols - 1)
-				draw_line(data, pixelX, pixelY, pixelX + paddingX, pixelY, 0xFFFFFF);
-			x++;
-		}
-		y++;
-	}	
-	return (EXIT_SUCCESS);
+// Draw the map on the image
+int map_to_img(t_mlx_data *data) {
+    int y;
+    int x;
+    int paddingX;
+    int paddingY;
+    int pixelX;
+    int pixelY;
+
+    paddingX = (WIN_WIDTH / data->map.cols) / 2;
+    paddingY = (WIN_HEIGHT / data->map.rows) / 2;
+    y = 0;
+    while(y < data->map.rows) {
+        x = 0;
+        while (x < data->map.cols) {
+            project_isometric(&pixelX, &pixelY, x * paddingX, y * paddingY, data->map.mtx[y][x]);
+			pixelY += (WIN_HEIGHT / 2) - ((data->map.rows / 2) * paddingY);
+			pixelX += (WIN_WIDTH / 2) - ((data->map.cols / 2) * paddingX);
+
+            // Draw line to the next pixel in the same row (if within bounds)
+            if (x < data->map.cols - 1) {
+                int nextPixelX, nextPixelY;
+                project_isometric(&nextPixelX, &nextPixelY, (x + 1) * paddingX, y * paddingY, data->map.mtx[y][x + 1]);
+				nextPixelY += (WIN_HEIGHT / 2) - ((data->map.rows / 2) * paddingY);
+				nextPixelX += (WIN_WIDTH / 2) - ((data->map.cols / 2) * paddingX);
+                draw_line(data, pixelX, pixelY, nextPixelX, nextPixelY, 0xFFFFFF);
+            }
+
+            // Draw line to the next pixel in the same column (if within bounds)
+            if (y < data->map.rows - 1) {
+                int nextPixelX, nextPixelY;
+                project_isometric(&nextPixelX, &nextPixelY, x * paddingX, (y + 1) * paddingY, data->map.mtx[y + 1][x]);
+                nextPixelY += (WIN_HEIGHT / 2) - ((data->map.rows / 2) * paddingY);
+				nextPixelX += (WIN_WIDTH / 2) - ((data->map.cols / 2) * paddingX);
+                draw_line(data, pixelX, pixelY, nextPixelX, nextPixelY, 0xFFFFFF);
+            }
+            x++;
+        }
+        y++;
+    }	
+    return (EXIT_SUCCESS);
 }
 
 int	draw(t_mlx_data *data)
