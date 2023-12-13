@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:12 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/12 16:12:28 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/12/13 17:21:46 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -183,6 +183,7 @@ int	main(int argc, char const *argv[])
 	int			y;
 	size_t 		bytes_read;
 	char 		buffer;
+	char		**temp;
 
 	// If argument number is ok
 	if (argc == 2)
@@ -215,7 +216,8 @@ int	main(int argc, char const *argv[])
 		close(fd);
 		// Memory allocation for the matrix (rows)
 		data.map.mtx = (int **)malloc((data.map.rows) * sizeof(int *));
-		if (!data.map.mtx)
+		data.map.colors = (int **)malloc((data.map.rows) * sizeof(char *));
+		if (!data.map.mtx || !data.map.colors)
 			return (0);
 		
 		// Parse file to extract each value and convert it to integer
@@ -235,12 +237,25 @@ int	main(int argc, char const *argv[])
 			values = ft_split(line, ' ');
 			data.map.cols = ft_arr_len(values);
 			data.map.mtx[y] = (int *)malloc(data.map.cols * sizeof(int));
-			if (!data.map.mtx[y])
+			data.map.colors[y] = (int *)malloc(data.map.cols * sizeof(int));
+			if (!data.map.mtx[y] || !data.map.colors[y])
 				return (0);
 			x = 0;
 			while (x < data.map.cols)
 			{
-				data.map.mtx[y][x] = ft_atoi(values[x]);
+				// Get pixel color here ATOI_BASE IS NEEDED !
+				if (ft_strchr(values[x], ','))
+				{
+					temp = ft_split(values[x], ',');
+					data.map.mtx[y][x] = ft_atoi(temp[0]);
+					data.map.colors[y][x] = 42;
+				}
+				else
+				{ 
+					data.map.mtx[y][x] = ft_atoi(values[x]);
+					data.map.colors[y][x] = 0xFFFFFF;
+				}
+				printf("%d\n", data.map.mtx[y][x]);
 				x++;
 			}
 			y++;

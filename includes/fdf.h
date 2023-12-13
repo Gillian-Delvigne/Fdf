@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:06 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/12 14:10:50 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/12/13 17:09:47 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,7 @@ typedef struct s_img
 typedef struct s_map
 {
 	int	**mtx;
+	int	**colors;
 	int	rows;
 	int	cols;
 }	t_map;
