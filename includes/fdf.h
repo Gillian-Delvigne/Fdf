@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:06 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/13 17:09:47 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/12/15 17:13:54 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,11 @@
 # include <fcntl.h>
 # include <errno.h>
 # include <string.h>
-# include "../mlx_home/mlx.h"
 # include "libft.h"
+# include "../mlx_home/mlx.h"
 
-enum e_macros {
+enum e_macros
+{
 	WIN_WIDTH = 1200,
 	WIN_HEIGHT = 620,
 	ON_KEYDOWN = 2,
@@ -32,6 +33,12 @@ enum e_macros {
 	ON_DESTROY = 17,
 	ESC = 53
 };
+
+typedef enum e_bool
+{
+	false,
+	true
+}	t_bool;
 
 typedef struct s_img
 {
@@ -58,6 +65,8 @@ typedef struct s_mlx_data
 	t_img	img;
 }	t_mlx_data;
 
-int	ft_arr_len(char **arr);
+int		ft_arr_len(char **arr);
+int		ft_is_digit_hex(char c, char *base);
+int		ft_atoi_hex(const char *str);
 
 #endif

@@ -1,16 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_arr_len.c                                       :+:      :+:    :+:   */
+/*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/27 10:15:12 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/11 13:53:37 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/12/15 14:37:05 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stddef.h>
+#include "../includes/fdf.h"
 
 int	ft_arr_len(char **arr)
 {
@@ -23,4 +24,34 @@ int	ft_arr_len(char **arr)
 			y++;
 	}
 	return (y);
+}
+
+int	ft_is_digit_hex(char c, char *base)
+{
+	size_t	i;
+
+	i = 0;
+	while (i < ft_strlen(base))
+	{
+		if (ft_toupper(c) == base[i])
+			return (i);
+		i++;
+	}
+	return (-1);
+}
+
+int	ft_atoi_hex(const char *str)
+{
+	int				i;
+	unsigned long	nb;
+
+	nb = 0;
+	i = 0;
+	if (str[i] == '0' && str[i + 1] == 'x')
+	{
+		i += 2;
+		while (ft_is_digit_hex(str[i], HEX_BASE_UP) >= 0)
+			nb = (nb * 16) + ft_is_digit_hex(str[i++], HEX_BASE_UP);
+	}
+	return ((int)nb);
 }

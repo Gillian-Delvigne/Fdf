@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:12 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/13 17:21:46 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/12/15 17:05:46 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -142,7 +142,7 @@ int map_to_img(t_mlx_data *data) {
                 project_isometric(&nextPixelX, &nextPixelY, (x + 1) * paddingX, y * paddingY, data->map.mtx[y][x + 1]);
 				nextPixelY += (WIN_HEIGHT / 2) - ((data->map.rows / 2) * paddingY);
 				nextPixelX += (WIN_WIDTH / 2) - ((data->map.cols / 2) * paddingX);
-                draw_line(data, pixelX, pixelY, nextPixelX, nextPixelY, 0xFFFFFF);
+                draw_line(data, pixelX, pixelY, nextPixelX, nextPixelY, data->map.colors[y][x]);
             }
 
             // Draw line to the next pixel in the same column (if within bounds)
@@ -151,7 +151,7 @@ int map_to_img(t_mlx_data *data) {
                 project_isometric(&nextPixelX, &nextPixelY, x * paddingX, (y + 1) * paddingY, data->map.mtx[y + 1][x]);
                 nextPixelY += (WIN_HEIGHT / 2) - ((data->map.rows / 2) * paddingY);
 				nextPixelX += (WIN_WIDTH / 2) - ((data->map.cols / 2) * paddingX);
-                draw_line(data, pixelX, pixelY, nextPixelX, nextPixelY, 0xFFFFFF);
+                draw_line(data, pixelX, pixelY, nextPixelX, nextPixelY, data->map.colors[y][x]);
             }
             x++;
         }
@@ -243,19 +243,18 @@ int	main(int argc, char const *argv[])
 			x = 0;
 			while (x < data.map.cols)
 			{
-				// Get pixel color here ATOI_BASE IS NEEDED !
 				if (ft_strchr(values[x], ','))
 				{
 					temp = ft_split(values[x], ',');
 					data.map.mtx[y][x] = ft_atoi(temp[0]);
-					data.map.colors[y][x] = 42;
+					data.map.colors[y][x] = ft_atoi_hex(temp[1]);
+					free_values(temp);
 				}
 				else
 				{ 
 					data.map.mtx[y][x] = ft_atoi(values[x]);
-					data.map.colors[y][x] = 0xFFFFFF;
+					data.map.colors[y][x] = ft_atoi_hex("0xFFFFFF");
 				}
-				printf("%d\n", data.map.mtx[y][x]);
 				x++;
 			}
 			y++;
