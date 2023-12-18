@@ -1,6 +1,6 @@
 CC = gcc
 FLAGS = -Wall -Wextra -Werror -O3 -fsanitize=address
-MLX_DIRECTORY = mlx_home
+MLX_DIRECTORY = mlx
 NAME = fdf
 BONUS = 
 LIBRARIES = -lm -L$(MLX_DIRECTORY) -lmlx -framework OpenGL -framework AppKit

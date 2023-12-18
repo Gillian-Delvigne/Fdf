@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:06 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/15 17:13:54 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/12/18 16:33:47 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 # include <errno.h>
 # include <string.h>
 # include "libft.h"
-# include "../mlx_home/mlx.h"
+# include "../mlx/mlx.h"
 
 enum e_macros
 {
@@ -51,10 +51,12 @@ typedef struct s_img
 
 typedef struct s_map
 {
-	int	**mtx;
-	int	**colors;
-	int	rows;
-	int	cols;
+	int		**mtx;
+	int		**colors;
+	int		rows;
+	int		cols;
+	double	padding_x;
+	double	padding_y;
 }	t_map;
 
 typedef struct s_mlx_data

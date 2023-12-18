@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:12 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/15 17:05:46 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/12/18 16:32:49 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -121,36 +121,35 @@ int draw_line(t_mlx_data *data, int beginX, int beginY, int endX, int endY, int 
 int map_to_img(t_mlx_data *data) {
     int y;
     int x;
-    int paddingX;
-    int paddingY;
     int pixelX;
     int pixelY;
 
-    paddingX = (WIN_WIDTH / data->map.cols) / 2;
-    paddingY = (WIN_HEIGHT / data->map.rows) / 2;
+    data->map.padding_x = (WIN_WIDTH / data->map.cols) / 2;
+    data->map.padding_y = (WIN_HEIGHT / data->map.rows) / 2;
+	
     y = 0;
     while(y < data->map.rows) {
         x = 0;
         while (x < data->map.cols) {
-            project_isometric(&pixelX, &pixelY, x * paddingX, y * paddingY, data->map.mtx[y][x]);
-			pixelY += (WIN_HEIGHT / 2) - ((data->map.rows / 2) * paddingY);
-			pixelX += (WIN_WIDTH / 2) - ((data->map.cols / 2) * paddingX);
+            project_isometric(&pixelX, &pixelY, x * data->map.padding_x, y * data->map.padding_y, data->map.mtx[y][x]);
+			pixelY += (WIN_HEIGHT / 2) - ((data->map.rows / 2) * data->map.padding_y);
+			pixelX += (WIN_WIDTH / 2) - ((data->map.cols / 2) * data->map.padding_x);
 
             // Draw line to the next pixel in the same row (if within bounds)
             if (x < data->map.cols - 1) {
                 int nextPixelX, nextPixelY;
-                project_isometric(&nextPixelX, &nextPixelY, (x + 1) * paddingX, y * paddingY, data->map.mtx[y][x + 1]);
-				nextPixelY += (WIN_HEIGHT / 2) - ((data->map.rows / 2) * paddingY);
-				nextPixelX += (WIN_WIDTH / 2) - ((data->map.cols / 2) * paddingX);
+                project_isometric(&nextPixelX, &nextPixelY, (x + 1) * data->map.padding_x, y * data->map.padding_y, data->map.mtx[y][x + 1]);
+				nextPixelY += (WIN_HEIGHT / 2) - ((data->map.rows / 2) * data->map.padding_y);
+				nextPixelX += (WIN_WIDTH / 2) - ((data->map.cols / 2) * data->map.padding_x);
                 draw_line(data, pixelX, pixelY, nextPixelX, nextPixelY, data->map.colors[y][x]);
             }
 
             // Draw line to the next pixel in the same column (if within bounds)
             if (y < data->map.rows - 1) {
                 int nextPixelX, nextPixelY;
-                project_isometric(&nextPixelX, &nextPixelY, x * paddingX, (y + 1) * paddingY, data->map.mtx[y + 1][x]);
-                nextPixelY += (WIN_HEIGHT / 2) - ((data->map.rows / 2) * paddingY);
-				nextPixelX += (WIN_WIDTH / 2) - ((data->map.cols / 2) * paddingX);
+                project_isometric(&nextPixelX, &nextPixelY, x * data->map.padding_x, (y + 1) * data->map.padding_y, data->map.mtx[y + 1][x]);
+                nextPixelY += (WIN_HEIGHT / 2) - ((data->map.rows / 2) * data->map.padding_y);
+				nextPixelX += (WIN_WIDTH / 2) - ((data->map.cols / 2) * data->map.padding_x);
                 draw_line(data, pixelX, pixelY, nextPixelX, nextPixelY, data->map.colors[y][x]);
             }
             x++;
