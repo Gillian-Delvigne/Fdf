@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:06 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/18 16:33:47 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/12/19 12:25:39 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,16 @@ typedef enum e_bool
 	true
 }	t_bool;
 
+typedef struct s_point
+{
+	int	x;
+	int	y;
+	int	z;
+	int	x2;
+	int	y2;
+	int	z2;
+}	t_point;
+
 typedef struct s_img
 {
 	void	*mlx_img;
@@ -57,6 +67,8 @@ typedef struct s_map
 	int		cols;
 	double	padding_x;
 	double	padding_y;
+	t_point	point;
+	t_point	center;
 }	t_map;
 
 typedef struct s_mlx_data
@@ -67,8 +79,9 @@ typedef struct s_mlx_data
 	t_img	img;
 }	t_mlx_data;
 
-int		ft_arr_len(char **arr);
-int		ft_is_digit_hex(char c, char *base);
-int		ft_atoi_hex(const char *str);
+int	ft_arr_len(char **arr);
+int	ft_is_digit_hex(char c, char *base);
+int	ft_atoi_hex(const char *str);
+int	ft_abs(int nb);
 
 #endif

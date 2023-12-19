@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/27 10:15:12 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/15 14:37:05 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/12/19 11:18:21 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,4 +54,11 @@ int	ft_atoi_hex(const char *str)
 			nb = (nb * 16) + ft_is_digit_hex(str[i++], HEX_BASE_UP);
 	}
 	return ((int)nb);
+}
+
+int	ft_abs(int nb)
+{
+	if (nb < 0)
+		nb *= -1;
+	return (nb);
 }

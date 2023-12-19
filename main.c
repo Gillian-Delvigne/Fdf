@@ -6,18 +6,11 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:12 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/18 16:32:49 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/12/19 14:35:47 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/fdf.h"
-
-int	ft_abs(int nb)
-{
-	if (nb < 0)
-		nb *= -1;
-	return (nb);
-}
 
 static void	*free_values(char **values)
 {
@@ -83,6 +76,13 @@ void	project_isometric(int *pixelX, int *pixelY, int x, int y, int z)
     *pixelY = (x + y) * sin(30 * M_PI / 180) - z;
 }
 
+void	calc_map_center(t_map map)
+{
+	map.center.x = map.cols / 2;
+	map.center.y = map.rows / 2;
+}
+
+
 // Bresenham algorithm to draw lines
 int draw_line(t_mlx_data *data, int beginX, int beginY, int endX, int endY, int color)
 {
@@ -118,39 +118,34 @@ int draw_line(t_mlx_data *data, int beginX, int beginY, int endX, int endY, int 
 
 
 // Draw the map on the image
-int map_to_img(t_mlx_data *data) {
+int map_to_img(t_mlx_data *data, t_map *map) {
     int y;
     int x;
-    int pixelX;
-    int pixelY;
 
-    data->map.padding_x = (WIN_WIDTH / data->map.cols) / 2;
-    data->map.padding_y = (WIN_HEIGHT / data->map.rows) / 2;
-	
+    map->padding_x = (WIN_WIDTH / map->cols) / 2; 
+    map->padding_y = (WIN_HEIGHT / map->rows) / 2;
     y = 0;
-    while(y < data->map.rows) {
+    while(y < map->rows) {
         x = 0;
-        while (x < data->map.cols) {
-            project_isometric(&pixelX, &pixelY, x * data->map.padding_x, y * data->map.padding_y, data->map.mtx[y][x]);
-			pixelY += (WIN_HEIGHT / 2) - ((data->map.rows / 2) * data->map.padding_y);
-			pixelX += (WIN_WIDTH / 2) - ((data->map.cols / 2) * data->map.padding_x);
-
+        while (x < map->cols) {
+            project_isometric(&map->point.x2, &map->point.y2, x * map->padding_x, y * map->padding_y, map->mtx[y][x]);
+			map->point.y2 += (WIN_HEIGHT / 2) - ((map->rows / 2) * map->padding_y);
+			map->point.x2 += (WIN_WIDTH / 2) - ((map->cols / 2) * map->padding_x);
             // Draw line to the next pixel in the same row (if within bounds)
-            if (x < data->map.cols - 1) {
+            if (x < map->cols - 1) {
                 int nextPixelX, nextPixelY;
-                project_isometric(&nextPixelX, &nextPixelY, (x + 1) * data->map.padding_x, y * data->map.padding_y, data->map.mtx[y][x + 1]);
-				nextPixelY += (WIN_HEIGHT / 2) - ((data->map.rows / 2) * data->map.padding_y);
-				nextPixelX += (WIN_WIDTH / 2) - ((data->map.cols / 2) * data->map.padding_x);
-                draw_line(data, pixelX, pixelY, nextPixelX, nextPixelY, data->map.colors[y][x]);
+                project_isometric(&nextPixelX, &nextPixelY, (x + 1) * map->padding_x, y * map->padding_y, map->mtx[y][x + 1]);
+				nextPixelY += (WIN_HEIGHT / 2) - ((map->rows / 2) * map->padding_y);
+				nextPixelX += (WIN_WIDTH / 2) - ((map->cols / 2) * map->padding_x);
+                draw_line(data, map->point.x2, map->point.y2, nextPixelX, nextPixelY, map->colors[y][x]);
             }
-
             // Draw line to the next pixel in the same column (if within bounds)
-            if (y < data->map.rows - 1) {
+            if (y < map->rows - 1) {
                 int nextPixelX, nextPixelY;
-                project_isometric(&nextPixelX, &nextPixelY, x * data->map.padding_x, (y + 1) * data->map.padding_y, data->map.mtx[y + 1][x]);
-                nextPixelY += (WIN_HEIGHT / 2) - ((data->map.rows / 2) * data->map.padding_y);
-				nextPixelX += (WIN_WIDTH / 2) - ((data->map.cols / 2) * data->map.padding_x);
-                draw_line(data, pixelX, pixelY, nextPixelX, nextPixelY, data->map.colors[y][x]);
+                project_isometric(&nextPixelX, &nextPixelY, x * map->padding_x, (y + 1) * map->padding_y, map->mtx[y + 1][x]);
+                nextPixelY += (WIN_HEIGHT / 2) - ((map->rows / 2) * map->padding_y);
+				nextPixelX += (WIN_WIDTH / 2) - ((map->cols / 2) * map->padding_x);
+                draw_line(data, map->point.x2, map->point.y2, nextPixelX, nextPixelY, map->colors[y][x]);
             }
             x++;
         }
@@ -165,7 +160,7 @@ int	draw(t_mlx_data *data)
 		return (EXIT_FAILURE);
 	
 	// Put map on the image
-	map_to_img(data);
+	map_to_img(data, &data->map);
 
 	// Put image to window
 	mlx_put_image_to_window(data->mlx, data->win, data->img.mlx_img, 0, 0);
