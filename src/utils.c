@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/27 10:15:12 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/19 11:18:21 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/12/20 11:56:16 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,4 +61,12 @@ int	ft_abs(int nb)
 	if (nb < 0)
 		nb *= -1;
 	return (nb);
+}
+
+int	ft_min(int nb1, int nb2)
+{
+	if (nb1 < nb2)
+		return (nb1);
+	else 
+		return (nb2);
 }

@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:06 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/19 12:25:39 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/12/20 12:44:07 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,6 +65,8 @@ typedef struct s_map
 	int		**colors;
 	int		rows;
 	int		cols;
+	double	map_width;
+	double	map_height;
 	double	padding_x;
 	double	padding_y;
 	t_point	point;
@@ -83,5 +85,6 @@ int	ft_arr_len(char **arr);
 int	ft_is_digit_hex(char c, char *base);
 int	ft_atoi_hex(const char *str);
 int	ft_abs(int nb);
+int	ft_min(int nb1, int nb2);
 
 #endif

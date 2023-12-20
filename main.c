@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:12 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/19 14:35:47 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/12/20 17:31:41 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,6 +82,14 @@ void	calc_map_center(t_map map)
 	map.center.y = map.rows / 2;
 }
 
+void	calc_map_size(t_map *map)
+{
+	double	constraint_factor;
+	
+	constraint_factor = ft_min(WIN_WIDTH, WIN_HEIGHT) / (2 * sqrt(2));
+	map->map_width = constraint_factor * 2.5;
+	map->map_height = constraint_factor * 1.25; 
+}
 
 // Bresenham algorithm to draw lines
 int draw_line(t_mlx_data *data, int beginX, int beginY, int endX, int endY, int color)
@@ -122,29 +130,30 @@ int map_to_img(t_mlx_data *data, t_map *map) {
     int y;
     int x;
 
-    map->padding_x = (WIN_WIDTH / map->cols) / 2; 
-    map->padding_y = (WIN_HEIGHT / map->rows) / 2;
+	calc_map_size(map);
+    map->padding_x = map->map_width / map->cols; 
+    map->padding_y = map->map_height / map->rows;
     y = 0;
     while(y < map->rows) {
         x = 0;
         while (x < map->cols) {
             project_isometric(&map->point.x2, &map->point.y2, x * map->padding_x, y * map->padding_y, map->mtx[y][x]);
-			map->point.y2 += (WIN_HEIGHT / 2) - ((map->rows / 2) * map->padding_y);
-			map->point.x2 += (WIN_WIDTH / 2) - ((map->cols / 2) * map->padding_x);
+			map->point.y2 += (WIN_HEIGHT / 2) - ((map->map_height / 2));
+			map->point.x2 += (WIN_WIDTH / 2) - ((map->map_width / 2));
             // Draw line to the next pixel in the same row (if within bounds)
             if (x < map->cols - 1) {
                 int nextPixelX, nextPixelY;
                 project_isometric(&nextPixelX, &nextPixelY, (x + 1) * map->padding_x, y * map->padding_y, map->mtx[y][x + 1]);
-				nextPixelY += (WIN_HEIGHT / 2) - ((map->rows / 2) * map->padding_y);
-				nextPixelX += (WIN_WIDTH / 2) - ((map->cols / 2) * map->padding_x);
+				nextPixelY += (WIN_HEIGHT / 2) - ((map->map_height / 2));
+				nextPixelX += (WIN_WIDTH / 2) - ((map->map_width / 2));
                 draw_line(data, map->point.x2, map->point.y2, nextPixelX, nextPixelY, map->colors[y][x]);
             }
             // Draw line to the next pixel in the same column (if within bounds)
             if (y < map->rows - 1) {
                 int nextPixelX, nextPixelY;
                 project_isometric(&nextPixelX, &nextPixelY, x * map->padding_x, (y + 1) * map->padding_y, map->mtx[y + 1][x]);
-                nextPixelY += (WIN_HEIGHT / 2) - ((map->rows / 2) * map->padding_y);
-				nextPixelX += (WIN_WIDTH / 2) - ((map->cols / 2) * map->padding_x);
+                nextPixelY += (WIN_HEIGHT / 2) - ((map->map_height / 2));
+				nextPixelX += (WIN_WIDTH / 2) - ((map->map_width / 2));
                 draw_line(data, map->point.x2, map->point.y2, nextPixelX, nextPixelY, map->colors[y][x]);
             }
             x++;
@@ -175,8 +184,6 @@ int	main(int argc, char const *argv[])
 	char		**values;
 	int			x;
 	int			y;
-	size_t 		bytes_read;
-	char 		buffer;
 	char		**temp;
 
 	// If argument number is ok
@@ -196,18 +203,21 @@ int	main(int argc, char const *argv[])
 		fd = open(argv[1], O_RDONLY);
 		if (fd == -1)
 			return (ft_printf("%s", strerror(errno)));
-		bytes_read = 1;
 		data.map.rows = 0;
-		while (bytes_read != 0)
+		while (1)
 		{
-			bytes_read = read(fd, &buffer, 1);
-			if ((int)bytes_read == -1)
-				return (0);
-			if (buffer == '\n')
+			line = get_next_line(fd);
+			if (line == NULL)
+				break ;
+			if (line != NULL && line[0] != '\n')
+			{
 				data.map.rows++;
+				free(line);
+			}
 		}
-		data.map.rows--;
+		printf("%d\n", data.map.rows);
 		close(fd);
+		
 		// Memory allocation for the matrix (rows)
 		data.map.mtx = (int **)malloc((data.map.rows) * sizeof(int *));
 		data.map.colors = (int **)malloc((data.map.rows) * sizeof(char *));
