@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:06 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/20 12:44:07 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/12/21 19:57:27 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,9 @@ enum e_macros
 {
 	WIN_WIDTH = 1200,
 	WIN_HEIGHT = 620,
+	X = 0,
+	Y = 1,
+	Z = 2,
 	ON_KEYDOWN = 2,
 	ON_KEYUP = 3,
 	ON_MOUSEDOWN = 4,
@@ -42,12 +45,10 @@ typedef enum e_bool
 
 typedef struct s_point
 {
-	int	x;
-	int	y;
-	int	z;
-	int	x2;
-	int	y2;
-	int	z2;
+	float	coord[3];
+	float	iso_coord[3];
+	int		color;
+	int		hex_color;
 }	t_point;
 
 typedef struct s_img
@@ -65,12 +66,12 @@ typedef struct s_map
 	int		**colors;
 	int		rows;
 	int		cols;
+	int		total_points;
+	t_point	*points;
 	double	map_width;
 	double	map_height;
 	double	padding_x;
 	double	padding_y;
-	t_point	point;
-	t_point	center;
 }	t_map;
 
 typedef struct s_mlx_data
