@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:12 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/21 20:26:02 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/12/22 21:59:22 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,14 +23,49 @@ static void	*free_values(char **values)
 	return (NULL);
 }
 
+static void	free_2d_array(int **arr, int size)
+{
+    int	i;
+
+    if (arr)
+    {
+        i = -1;
+        while (++i < size)
+        {
+            free(arr[i]);
+            arr[i] = NULL;
+        }
+        free(arr);
+        arr = NULL;
+    }
+}
+
+void	free_map(t_map *map)
+{
+    if (!map)
+        return ;
+    free_2d_array(map->mtx, map->rows);
+    free_2d_array(map->colors, map->rows);
+    free(map->points);
+    map->points = NULL;
+}
+
+
+int	close_window(t_mlx_data *data)
+{
+	mlx_destroy_image(data->mlx, data->img.mlx_img);
+	mlx_destroy_window(data->mlx, data->win);
+	free_map(&data->map);
+	free(data->mlx);
+	exit(1);
+	return (EXIT_SUCCESS);
+}
+
 int	handle_key_events(int keycode, t_mlx_data *data)
 {
 	if (keycode == ESC)
 	{
-		mlx_destroy_image(data->mlx, data->img.mlx_img);
-		mlx_destroy_window(data->mlx, data->win);
-		free(data->mlx);
-		exit(1);
+		close_window(data);
 		return (EXIT_SUCCESS);
 	}
 	return (EXIT_FAILURE);
@@ -46,31 +81,26 @@ int	handle_mouse_events(int button, int x, int y, t_mlx_data *data)
 	return (EXIT_FAILURE);
 }
 
-int	close_window(t_mlx_data *data)
+int	is_within_window(int x, int y)
 {
-	mlx_destroy_image(data->mlx, data->img.mlx_img);
-	mlx_destroy_window(data->mlx, data->win);
-	free(data->mlx);
-	exit(1);
-	return (EXIT_SUCCESS);
+	if ((x >= 0 && x < WIN_WIDTH) && (y >= 0 && y < WIN_HEIGHT))
+		return (true);
+	return (false);
 }
 
 void	img_pix_put(t_img *img, int x, int y, int color)
 {
 	char	*pixel;
 
-	pixel = img->addr + (y * img->line_len + x * (img->bpp / 8));
-	*(int *)pixel = color;
+	if (is_within_window(x, y))
+	{
+		pixel = img->addr + (y * img->line_len + x * (img->bpp / 8));
+		*(int *)pixel = color;
+	}
 }
 
-int	check_coordinates(int x, int y)
-{
-	if ((x >= 0 && x <= WIN_WIDTH) && (y >= 0 && y <= WIN_HEIGHT))
-		return (EXIT_SUCCESS);
-	return (EXIT_FAILURE);
-}
 
-void	isometric_projection(t_point *point)
+void	isometric_projection(t_point *point, float *z_scale)
 {
 	float	x;
 	float	y;
@@ -79,13 +109,13 @@ void	isometric_projection(t_point *point)
 
 	x = point->coord[0];
 	y = point->coord[1];
-	z = point->coord[2];
-	angle = 0.523599; // 30° en radians
+	z = point->coord[2] * *(z_scale);
+	angle = 0.523599;
 	point->iso_coord[0] = (x - y) * cos(angle);
-	point->iso_coord[1] = -z + (x + y) * sin(angle);
+	point->iso_coord[1] = (x + y) * sin(angle) - z;
 }
 
-void	center_map(t_point *points, int total_points, 
+void	center_map(t_point *points, int length, 
 	int win_width, int win_height)
 {
 	float	min[2];
@@ -98,7 +128,7 @@ void	center_map(t_point *points, int total_points,
 	min[1] = points[0].iso_coord[1];
 	max[1] = points[0].iso_coord[1];
 	i = -1;
-	while (++i < total_points)
+	while (++i < length)
 	{
 		min[0] = fmin(min[0], points[i].iso_coord[0]);
 		max[0] = fmax(max[0], points[i].iso_coord[0]);
@@ -108,7 +138,7 @@ void	center_map(t_point *points, int total_points,
 	center[0] = (min[0] + max[0]) / 2;
 	center[1] = (min[1] + max[1]) / 2;
 	i = -1;
-	while (++i < total_points)
+	while (++i < length)
 	{
 		points[i].iso_coord[0]
 			= (win_width / 2) - center[0] + points[i].iso_coord[0];
@@ -117,7 +147,7 @@ void	center_map(t_point *points, int total_points,
 	}
 }
 
-void	scale_map(t_point *points, int total_points, 
+void	scale_map(t_point *points, int length, 
 	int win_width, int win_height)
 {
 	float	max[2];
@@ -126,29 +156,33 @@ void	scale_map(t_point *points, int total_points,
 
 	max[0] = 0;
 	max[1] = 0;
-	i = -1;
-	while (++i < total_points)
+	i = 0;
+	while (i < length)
 	{
 		max[0] = fmax(max[0], fabs(points[i].iso_coord[X]));
 		max[1] = fmax(max[1], fabs(points[i].iso_coord[Y]));
+		i++;
 	}
 	scale = fmin((win_width - 100) / (2 * max[0]),
 			(win_height - 100) / (2 * max[1]));
-	i = -1;
-	while (++i < total_points)
+	i = 0;
+	while (i < length)
 	{
 		points[i].iso_coord[X] *= scale;
 		points[i].iso_coord[Y] *= scale;
+		i++;
 	}
 }
 
-void	fill_points(t_map *map)
+int	fill_points(t_map *map)
 {
 	int	x;
 	int	y;
 	int	i;
 
 	map->points = ft_calloc((map->cols * map->rows), sizeof(t_point));
+	if (!map->points)
+		return (0);
 	i = 0;
 	y = 0;
 	while (y < map->rows)
@@ -165,6 +199,7 @@ void	fill_points(t_map *map)
 		}
 		y++;
 	}
+	return (1);
 }
 
 // Bresenham algorithm to draw lines
@@ -200,7 +235,7 @@ int draw_line(t_mlx_data *data, int beginX, int beginY, int endX, int endY, int 
     return (0);
 }
 
-void	draw_line_to_right(t_mlx_data *data, t_point *points, int idx, int cols)
+void	draw_line_to_right(t_mlx_data *data, t_point *points, int idx)
 {
 	draw_line(data,
 		(int)points[idx].iso_coord[X], (int)points[idx].iso_coord[Y],
@@ -230,7 +265,7 @@ void	draw_map_lines(t_mlx_data *data, t_point *points, int cols, int rows)
 		{
 			idx = y * cols + x;
 			if (x < cols - 1)
-				draw_line_to_right(data, points, idx, cols);
+				draw_line_to_right(data, points, idx);
 			if (y < rows - 1)
 				draw_line_to_bottom(data, points, idx, cols);
 		}
@@ -243,15 +278,16 @@ int map_to_img(t_mlx_data *data, t_map *map) {
 	int i;
 
 	fill_points(map);
-	map->total_points = map->cols * map->rows;
+	// init map_length
+	map->length = map->cols * map->rows;
 	i = 0;
-	while (i < map->total_points)
+	while (i < map->length)
 	{
-		isometric_projection(&map->points[i]);
+		isometric_projection(&map->points[i], &map->z_scale);
 		i++;
 	}
-	center_map(map->points, map->total_points, WIN_WIDTH, WIN_HEIGHT);
-	scale_map(map->points, map->total_points, WIN_WIDTH, WIN_HEIGHT);
+	scale_map(map->points, map->length, WIN_WIDTH, WIN_HEIGHT);
+	center_map(map->points, map->length, WIN_WIDTH, WIN_HEIGHT);
 	draw_map_lines(data, map->points, map->cols, map->rows);
     return (EXIT_SUCCESS);
 }
@@ -313,6 +349,9 @@ int	main(int argc, char const *argv[])
 		}
 		close(fd);
 		
+		// Define z_scale
+		data.map.z_scale = 1; 
+
 		// Memory allocation for the matrix (rows)
 		data.map.mtx = (int **)malloc((data.map.rows) * sizeof(int *));
 		data.map.colors = (int **)malloc((data.map.rows) * sizeof(char *));
@@ -332,10 +371,17 @@ int	main(int argc, char const *argv[])
 				free(line);
 				break ;
 			}
-			if (ft_strlen(line) == '\n')
-				line[ft_strlen(line) - 1] = '\0';
-			else 
-				line[ft_strlen(line)] = '\0';
+			// Trim end of line from spaces or \n
+			size_t len = ft_strlen(line);
+			printf("%zu", len);
+			while (!ft_isdigit(line[len]))
+				{
+				printf("- %c -\n", line[len]);
+				len--;
+				}
+			line[len + 1] = '\0';
+			printf("-> %s <-\n", line);
+
 			values = ft_split(line, ' ');
 			data.map.cols = ft_arr_len(values);
 			data.map.mtx[y] = (int *)malloc(data.map.cols * sizeof(int));

@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:06 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/21 19:57:27 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/12/22 12:36:28 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,8 @@ typedef struct s_map
 	int		**colors;
 	int		rows;
 	int		cols;
-	int		total_points;
+	int		length;
+	float	z_scale;
 	t_point	*points;
 	double	map_width;
 	double	map_height;
