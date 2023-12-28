@@ -6,11 +6,11 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:12 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/22 21:59:22 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/12/28 12:42:30 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/fdf.h"
+#include "../includes/fdf.h"
 
 static void	*free_values(char **values)
 {
@@ -130,10 +130,10 @@ void	center_map(t_point *points, int length,
 	i = -1;
 	while (++i < length)
 	{
-		min[0] = fmin(min[0], points[i].iso_coord[0]);
-		max[0] = fmax(max[0], points[i].iso_coord[0]);
-		min[1] = fmin(min[1], points[i].iso_coord[1]);
-		max[1] = fmax(max[1], points[i].iso_coord[1]);
+		min[0] = ft_min(min[0], points[i].iso_coord[0]);
+		max[0] = ft_max(max[0], points[i].iso_coord[0]);
+		min[1] = ft_min(min[1], points[i].iso_coord[1]);
+		max[1] = ft_max(max[1], points[i].iso_coord[1]);
 	}
 	center[0] = (min[0] + max[0]) / 2;
 	center[1] = (min[1] + max[1]) / 2;
@@ -159,11 +159,11 @@ void	scale_map(t_point *points, int length,
 	i = 0;
 	while (i < length)
 	{
-		max[0] = fmax(max[0], fabs(points[i].iso_coord[X]));
-		max[1] = fmax(max[1], fabs(points[i].iso_coord[Y]));
+		max[0] = ft_max(max[0], ft_abs(points[i].iso_coord[X]));
+		max[1] = ft_max(max[1], ft_abs(points[i].iso_coord[Y]));
 		i++;
 	}
-	scale = fmin((win_width - 100) / (2 * max[0]),
+	scale = ft_min((win_width - 100) / (2 * max[0]),
 			(win_height - 100) / (2 * max[1]));
 	i = 0;
 	while (i < length)
@@ -315,42 +315,11 @@ int	main(int argc, char const *argv[])
 	int			y;
 	char		**temp;
 
-	// If argument number is ok
-	if (argc == 2)
-	{
-		// Initialize the connection to X server 
-		data.mlx = mlx_init();
-		if (data.mlx == NULL)
-			return (EXIT_FAILURE);			
-	
-		// Initialize a new window on screen
-		data.win = mlx_new_window(data.mlx, WIN_WIDTH, WIN_HEIGHT, "Fdf by Gillian");
-		if (data.win == NULL)
-			return (EXIT_FAILURE);
-			
-		// Handle and parse the .fdf file to know number of rows (in the map/matrix)
-		fd = open(argv[1], O_RDONLY);
-		if (fd == -1)
-			return (ft_printf("%s", strerror(errno)));
-		data.map.rows = 0;
-		while (1)
-		{
-			line = get_next_line(fd);
-			if (line == NULL)
-			{
-				free(line);
-				break ;
-			}
-			if (line != NULL && line[0] != '\n')
-			{
-				data.map.rows++;
-				free(line);
-			}
-		}
-		close(fd);
-		
-		// Define z_scale
-		data.map.z_scale = 1; 
+
+	if (argc != 2)
+		throw_error(ERR_ARGS);
+	fdf_init(&data);
+	map_init(argv[1], &data);
 
 		// Memory allocation for the matrix (rows)
 		data.map.mtx = (int **)malloc((data.map.rows) * sizeof(int *));
@@ -373,15 +342,9 @@ int	main(int argc, char const *argv[])
 			}
 			// Trim end of line from spaces or \n
 			size_t len = ft_strlen(line);
-			printf("%zu", len);
 			while (!ft_isdigit(line[len]))
-				{
-				printf("- %c -\n", line[len]);
 				len--;
-				}
 			line[len + 1] = '\0';
-			printf("-> %s <-\n", line);
-
 			values = ft_split(line, ' ');
 			data.map.cols = ft_arr_len(values);
 			data.map.mtx[y] = (int *)malloc(data.map.cols * sizeof(int));
@@ -429,7 +392,6 @@ int	main(int argc, char const *argv[])
 		mlx_destroy_window(data.mlx, data.win);
 		free(data.mlx);
 		close(fd);
-	}
 	return (0);
 }
 

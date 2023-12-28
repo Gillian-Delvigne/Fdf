@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:06 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/22 12:36:28 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/12/28 12:40:05 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,14 @@
 # include <string.h>
 # include "libft.h"
 # include "../mlx/mlx.h"
+
+# define TITLE "Fdf by Gillian"
+# define ERR_ARGS "❌ Incorrect number of arguments, 1 is expected"
+# define ERR_MLX "❌ MLX initialization error. Please try again"
+# define ERR_WIN "❌ Unable to open graphic window. Please try again"
+# define ERR_OPEN "❌ Error opening the file"
+# define ERR_READ "❌ Error reading the file"
+# define ERR_MEM "❌ Something went wrong with memory allocation"
 
 enum e_macros
 {
@@ -83,10 +91,14 @@ typedef struct s_mlx_data
 	t_img	img;
 }	t_mlx_data;
 
-int	ft_arr_len(char **arr);
-int	ft_is_digit_hex(char c, char *base);
-int	ft_atoi_hex(const char *str);
-int	ft_abs(int nb);
-int	ft_min(int nb1, int nb2);
+int		ft_arr_len(char **arr);
+int		ft_is_digit_hex(char c, char *base);
+int		ft_atoi_hex(const char *str);
+int		ft_abs(int nb);
+double	ft_min(double nb1, double nb2);
+double	ft_max(double nb1, double nb2);
+void	throw_error(char *s);
+void	fdf_init(t_mlx_data	*data);
+void	map_init(const char *file, t_mlx_data *data);
 
 #endif
