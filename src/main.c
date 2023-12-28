@@ -6,80 +6,11 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:12 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/28 12:42:30 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/12/28 16:38:58 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/fdf.h"
-
-static void	*free_values(char **values)
-{
-	int	i;
-
-	i = 0;
-	while (values[i])
-		free(values[i++]);
-	free(values);
-	return (NULL);
-}
-
-static void	free_2d_array(int **arr, int size)
-{
-    int	i;
-
-    if (arr)
-    {
-        i = -1;
-        while (++i < size)
-        {
-            free(arr[i]);
-            arr[i] = NULL;
-        }
-        free(arr);
-        arr = NULL;
-    }
-}
-
-void	free_map(t_map *map)
-{
-    if (!map)
-        return ;
-    free_2d_array(map->mtx, map->rows);
-    free_2d_array(map->colors, map->rows);
-    free(map->points);
-    map->points = NULL;
-}
-
-
-int	close_window(t_mlx_data *data)
-{
-	mlx_destroy_image(data->mlx, data->img.mlx_img);
-	mlx_destroy_window(data->mlx, data->win);
-	free_map(&data->map);
-	free(data->mlx);
-	exit(1);
-	return (EXIT_SUCCESS);
-}
-
-int	handle_key_events(int keycode, t_mlx_data *data)
-{
-	if (keycode == ESC)
-	{
-		close_window(data);
-		return (EXIT_SUCCESS);
-	}
-	return (EXIT_FAILURE);
-}
-
-int	handle_mouse_events(int button, int x, int y, t_mlx_data *data)
-{
-	// test to silence the unused parameter warning
-	printf("%p\n", data->mlx);
-	printf("button : %d \n", button);
-	printf("x : %d \n", x);
-	printf("y : %d \n", y);
-	return (EXIT_FAILURE);
-}
 
 int	is_within_window(int x, int y)
 {
@@ -98,7 +29,6 @@ void	img_pix_put(t_img *img, int x, int y, int color)
 		*(int *)pixel = color;
 	}
 }
-
 
 void	isometric_projection(t_point *point, float *z_scale)
 {
@@ -308,90 +238,17 @@ int	draw(t_mlx_data *data)
 int	main(int argc, char const *argv[])
 {
 	t_mlx_data	data;
-	int			fd;
-	char		*line;
-	char		**values;
-	int			x;
-	int			y;
-	char		**temp;
-
 
 	if (argc != 2)
 		throw_error(ERR_ARGS);
 	fdf_init(&data);
 	map_init(argv[1], &data);
-
-		// Memory allocation for the matrix (rows)
-		data.map.mtx = (int **)malloc((data.map.rows) * sizeof(int *));
-		data.map.colors = (int **)malloc((data.map.rows) * sizeof(char *));
-		if (!data.map.mtx || !data.map.colors)
-			return (0);
-		
-		// Parse file to extract each value and convert it to integer
-		y = 0;
-		fd = open(argv[1], O_RDONLY);
-		if (fd == -1)
-			return (ft_printf("%s", strerror(errno)));	
-		while (1)
-		{
-			line = get_next_line(fd);
-			if (line == NULL)
-			{
-				free(line);
-				break ;
-			}
-			// Trim end of line from spaces or \n
-			size_t len = ft_strlen(line);
-			while (!ft_isdigit(line[len]))
-				len--;
-			line[len + 1] = '\0';
-			values = ft_split(line, ' ');
-			data.map.cols = ft_arr_len(values);
-			data.map.mtx[y] = (int *)malloc(data.map.cols * sizeof(int));
-			data.map.colors[y] = (int *)malloc(data.map.cols * sizeof(int));
-			if (!data.map.mtx[y] || !data.map.colors[y])
-				return (0);
-			x = 0;
-			while (x < data.map.cols)
-			{
-				if (ft_strchr(values[x], ','))
-				{
-					temp = ft_split(values[x], ',');
-					data.map.mtx[y][x] = ft_atoi(temp[0]);
-					data.map.colors[y][x] = ft_atoi_hex(temp[1]);
-					free_values(temp);
-				}
-				else
-				{ 
-					data.map.mtx[y][x] = ft_atoi(values[x]);
-					data.map.colors[y][x] = ft_atoi_hex("0xFFFFFF");
-				}
-				x++;
-			}
-			y++;
-		}
-		free(line);
-		free_values(values);
-	
-		// Create a new image
-		data.img.mlx_img = mlx_new_image(data.mlx, WIN_WIDTH, WIN_HEIGHT);
-		// Get image useful params 
-		data.img.addr = mlx_get_data_addr(data.img.mlx_img, &data.img.bpp,
-			&data.img.line_len, &data.img.endian);
-			
-		// Handle events
-		mlx_hook(data.win, ON_KEYDOWN, 0, handle_key_events, &data);
-		mlx_hook(data.win, ON_MOUSEDOWN, 0, handle_mouse_events, &data);
-		mlx_hook(data.win, ON_DESTROY, 0, close_window, &data);
-
-		// Lauch the draw (render) function before loop
-		mlx_loop_hook(data.mlx, &draw, &data);
-					
-		// Infinite loop to keep the window alive and handle events
-		mlx_loop(data.mlx);
-		mlx_destroy_window(data.mlx, data.win);
-		free(data.mlx);
-		close(fd);
+	parse_file(argv[1], &data);	
+	create_img(&data);
+	mlx_hook(data.win, ON_KEYDOWN, 0, handle_key_events, &data);
+	mlx_hook(data.win, ON_MOUSEDOWN, 0, handle_mouse_events, &data);
+	mlx_hook(data.win, ON_DESTROY, 0, close_window, &data);
+	mlx_loop_hook(data.mlx, &draw, &data);				
+	mlx_loop(data.mlx);
 	return (0);
 }
-

@@ -1,0 +1,89 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parse_file.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2023/12/28 13:45:23 by gdelvign          #+#    #+#             */
+/*   Updated: 2023/12/28 15:08:36 by gdelvign         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../includes/fdf.h"
+
+// Shorten the open file process
+static int	open_file(const char *file)
+{
+	int	fd;
+
+	fd = open(file, O_RDONLY);
+	if (fd == -1)
+		throw_error(ERR_OPEN);
+	return (fd);
+}
+
+// Trim end of line from spaces or \n
+static void	trim_line(char *line)
+{
+	size_t	len;
+
+	len = ft_strlen(line);
+	while (!ft_isdigit(line[len]))
+		len--;
+	line[len + 1] = '\0';
+}
+
+static void	fill_matrix(int row, t_mlx_data *data, char **values)
+{
+	int		col;
+	char	**temp;
+
+	col = 0;
+	while (col < data->map.cols)
+	{
+		if (ft_strchr(values[col], ','))
+		{
+			temp = ft_split(values[col], ',');
+			data->map.mtx[row][col] = ft_atoi(temp[0]);
+			data->map.colors[row][col] = ft_atoi_hex(temp[1]);
+			free_values(temp);
+		}
+		else
+		{
+			data->map.mtx[row][col] = ft_atoi(values[col]);
+			data->map.colors[row][col] = ft_atoi_hex("0xFFFFFF");
+		}
+		col++;
+	}
+}
+
+// Parse fdf file, create and populate matrix with values
+void	parse_file(const char *file, t_mlx_data *data)
+{
+	int		fd;
+	char	*line;
+	char	**values;
+	int		row;
+
+	fd = open_file(file);
+	row = 0;
+	while (1)
+	{
+		line = get_next_line(fd);
+		if (line == NULL)
+			break ;
+		trim_line(line);
+		values = ft_split(line, ' ');
+		data->map.cols = ft_arr_len(values);
+		data->map.mtx[row] = (int *)malloc(data->map.cols * sizeof(int));
+		data->map.colors[row] = (int *)malloc(data->map.cols * sizeof(int));
+		if (!data->map.mtx[row] || !data->map.colors[row])
+			throw_error(ERR_MEM);
+		fill_matrix(row, data, values);
+		row++;
+	}
+	free(line);
+	free_values(values);
+	close(fd);
+}

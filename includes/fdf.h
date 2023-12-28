@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:06 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/28 12:40:05 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/12/28 16:52:57 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,12 @@
 # include "../mlx/mlx.h"
 
 # define TITLE "Fdf by Gillian"
-# define ERR_ARGS "❌ Incorrect number of arguments, 1 is expected"
-# define ERR_MLX "❌ MLX initialization error. Please try again"
-# define ERR_WIN "❌ Unable to open graphic window. Please try again"
-# define ERR_OPEN "❌ Error opening the file"
-# define ERR_READ "❌ Error reading the file"
-# define ERR_MEM "❌ Something went wrong with memory allocation"
+# define ERR_ARGS "❌\033[0;31m Incorrect number of arguments, 1 is expected"
+# define ERR_MLX "❌\033[0;31m MLX initialization error. Please try again"
+# define ERR_WIN "❌\033[0;31m Unable to open graphic window. Please try again"
+# define ERR_OPEN "❌\033[0;31m Error opening the file"
+# define ERR_READ "❌\033[0;31m Error reading the file"
+# define ERR_MEM "❌\033[0;31m Something went wrong with memory allocation"
 
 enum e_macros
 {
@@ -97,8 +97,16 @@ int		ft_atoi_hex(const char *str);
 int		ft_abs(int nb);
 double	ft_min(double nb1, double nb2);
 double	ft_max(double nb1, double nb2);
+void	*free_values(char **values);
+void	free_map(t_map *map);
 void	throw_error(char *s);
+void	free_2d_array(int **arr, int size);
 void	fdf_init(t_mlx_data	*data);
 void	map_init(const char *file, t_mlx_data *data);
+void	parse_file(const char *file, t_mlx_data *data);
+void	create_img(t_mlx_data *data);
+int		close_window(t_mlx_data *data);
+int		handle_key_events(int keycode, t_mlx_data *data);
+int		handle_mouse_events(int button, int x, int y, t_mlx_data *data);
 
 #endif

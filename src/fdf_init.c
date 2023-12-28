@@ -6,13 +6,13 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 10:35:13 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/28 12:13:01 by gdelvign         ###   ########.fr       */
+/*   Updated: 2023/12/28 15:16:09 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/fdf.h"
 
-void	fdf_init(t_mlx_data	*data)
+void	fdf_init(t_mlx_data *data)
 {
 	data->mlx = mlx_init();
 	if (data->mlx == NULL)
