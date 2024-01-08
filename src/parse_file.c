@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 13:45:23 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/28 15:08:36 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/08 16:47:57 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,16 @@ static void	trim_line(char *line)
 	line[len + 1] = '\0';
 }
 
+void	define_color(int *color, int z_value)
+{
+	if (z_value == 0)
+		*(color) = C_DEFAULT;
+	else if (z_value > 0)
+		*(color) = C_UP;
+	else
+		*(color) = C_DOWN;
+}
+
 static void	fill_matrix(int row, t_mlx_data *data, char **values)
 {
 	int		col;
@@ -52,7 +62,7 @@ static void	fill_matrix(int row, t_mlx_data *data, char **values)
 		else
 		{
 			data->map.mtx[row][col] = ft_atoi(values[col]);
-			data->map.colors[row][col] = ft_atoi_hex("0xFFFFFF");
+			define_color(&data->map.colors[row][col], data->map.mtx[row][col]);
 		}
 		col++;
 	}

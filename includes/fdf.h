@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:06 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/28 16:52:57 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/08 16:47:31 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@
 # define ERR_READ "❌\033[0;31m Error reading the file"
 # define ERR_MEM "❌\033[0;31m Something went wrong with memory allocation"
 
+// MACROS
 enum e_macros
 {
 	WIN_WIDTH = 1200,
@@ -42,7 +43,10 @@ enum e_macros
 	ON_MOUSEMOVE = 6,
 	ON_EXPOSE = 12,
 	ON_DESTROY = 17,
-	ESC = 53
+	ESC = 53,
+	C_DEFAULT = 0x00C471ED,
+	C_UP = 0x00F64F59,
+	C_DOWN = 0x0012C2E9
 };
 
 typedef enum e_bool
@@ -79,8 +83,6 @@ typedef struct s_map
 	t_point	*points;
 	double	map_width;
 	double	map_height;
-	double	padding_x;
-	double	padding_y;
 }	t_map;
 
 typedef struct s_mlx_data
