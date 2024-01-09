@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:06 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/08 16:47:31 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/09 12:56:31 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,8 @@
 # define ERR_MEM "❌\033[0;31m Something went wrong with memory allocation"
 
 // MACROS
+# define MARGIN 0.01f
+
 enum e_macros
 {
 	WIN_WIDTH = 1200,
@@ -59,9 +61,27 @@ typedef struct s_point
 {
 	float	coord[3];
 	float	iso_coord[3];
-	int		color;
 	int		hex_color;
 }	t_point;
+
+typedef struct s_pixel
+{
+	double	x;
+	double	y;
+	double	delta_x;
+	double	delta_y;
+	double	x_increment;
+	double	y_increment;
+	double	percent;
+	int		color;
+}	t_pixel;
+
+typedef struct s_edges
+{
+	float	min[2];
+	float	max[2];
+	float	center[2];
+}	t_edges;
 
 typedef struct s_img
 {
@@ -107,8 +127,15 @@ void	fdf_init(t_mlx_data	*data);
 void	map_init(const char *file, t_mlx_data *data);
 void	parse_file(const char *file, t_mlx_data *data);
 void	create_img(t_mlx_data *data);
+int		get_col_sat(int start, int end, double percentage);
+double	percent(int start, int end, int current);
 int		close_window(t_mlx_data *data);
+int		interpolate_color(int start_color, int end_color, double percentage);
+void	isometric_projection(t_point *point, float *z_scale);
+void	center_map(t_point *points, int length, int win_width, int win_height);
+void	scale_map(t_point *points, int length, int win_width, int win_height);
 int		handle_key_events(int keycode, t_mlx_data *data);
 int		handle_mouse_events(int button, int x, int y, t_mlx_data *data);
+void	draw_map_lines(t_mlx_data *data, t_point *points, int cols, int rows);
 
 #endif
