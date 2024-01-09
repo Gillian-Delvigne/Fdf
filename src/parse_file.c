@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 13:45:23 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/08 16:47:57 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/09 16:17:56 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ static void	trim_line(char *line)
 	line[len + 1] = '\0';
 }
 
-void	define_color(int *color, int z_value)
+static void	define_color(int *color, int z_value)
 {
 	if (z_value == 0)
 		*(color) = C_DEFAULT;

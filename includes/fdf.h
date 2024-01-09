@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:06 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/09 12:56:31 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/09 14:17:55 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,8 @@
 # define ERR_ARGS "❌\033[0;31m Incorrect number of arguments, 1 is expected"
 # define ERR_MLX "❌\033[0;31m MLX initialization error. Please try again"
 # define ERR_WIN "❌\033[0;31m Unable to open graphic window. Please try again"
-# define ERR_OPEN "❌\033[0;31m Error opening the file"
+# define ERR_OPEN "❌\033[0;31m Error opening the file. Check that it exists \
+and that you have rights to open it."
 # define ERR_READ "❌\033[0;31m Error reading the file"
 # define ERR_MEM "❌\033[0;31m Something went wrong with memory allocation"
 
