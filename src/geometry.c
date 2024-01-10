@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/09 11:35:59 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/10 14:13:16 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/10 16:47:55 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,41 +20,41 @@ void	isometric_projection(t_point *point, float *z_scale)
 	float	z;
 	float	angle;
 
-	x = point->coord[0];
-	y = point->coord[1];
-	z = point->coord[2] * *(z_scale);
+	x = point->coord[X];
+	y = point->coord[Y];
+	z = point->coord[Z] * *(z_scale);
 	angle = 0.523599;
-	point->iso_coord[0] = (x - y) * cos(angle);
-	point->iso_coord[1] = (x + y) * sin(angle) - z;
+	point->iso[X] = (x - y) * cos(angle);
+	point->iso[Y] = (x + y) * sin(angle) - z;
 }
 
 // Center map (all points) in the graphics window
-void	center_map(t_point *points, int length, int win_width, int win_height)
+void	center_map(t_map *map, t_point *points, int win_width, int win_height)
 {
 	t_edges	edges;
 	int		i;
 
-	edges.min[0] = points[0].iso_coord[0];
-	edges.max[0] = points[0].iso_coord[0];
-	edges.min[1] = points[0].iso_coord[1];
-	edges.max[1] = points[0].iso_coord[1];
+	edges.min[X] = points[0].iso[X];
+	edges.max[X] = points[0].iso[X];
+	edges.min[Y] = points[0].iso[Y];
+	edges.max[Y] = points[0].iso[Y];
 	i = -1;
-	while (++i < length)
+	while (++i < map->length)
 	{
-		edges.min[0] = ft_min(edges.min[0], points[i].iso_coord[0]);
-		edges.max[0] = ft_max(edges.max[0], points[i].iso_coord[0]);
-		edges.min[1] = ft_min(edges.min[1], points[i].iso_coord[1]);
-		edges.max[1] = ft_max(edges.max[1], points[i].iso_coord[1]);
+		edges.min[X] = ft_min(edges.min[X], points[i].iso[X]);
+		edges.min[Y] = ft_min(edges.min[Y], points[i].iso[Y]);
+		edges.max[X] = ft_max(edges.max[X], points[i].iso[X]);
+		edges.max[Y] = ft_max(edges.max[Y], points[i].iso[Y]);
 	}
-	edges.center[0] = (edges.min[0] + edges.max[0]) / 2;
-	edges.center[1] = (edges.min[1] + edges.max[1]) / 2;
+	edges.center[X] = (edges.min[X] + edges.max[X]) / 2;
+	edges.center[Y] = (edges.min[Y] + edges.max[Y]) / 2;
 	i = -1;
-	while (++i < length)
+	while (++i < map->length)
 	{
-		points[i].iso_coord[0]
-			= (win_width / 2) - edges.center[0] + points[i].iso_coord[0];
-		points[i].iso_coord[1]
-			= (win_height / 2) - edges.center[1] + points[i].iso_coord[1];
+		points[i].iso[X] = (win_width / 2) - edges.center[X] 
+			+ points[i].iso[X] + map->translate_x;
+		points[i].iso[Y] = (win_height / 2) - edges.center[Y] 
+			+ points[i].iso[Y] + map->translate_y;
 	}
 }
 
@@ -69,20 +69,20 @@ void	scale_map(t_map *map, t_point *points, int win_width, int win_height)
 
 	margin_width = win_width * MARGIN;
 	margin_height = win_height * MARGIN;
-	max[0] = 0;
-	max[1] = 0;
+	max[X] = 0;
+	max[Y] = 0;
 	i = -1;
 	while (++i < map->length)
 	{
-		max[0] = ft_max(max[0], ft_abs(points[i].iso_coord[X]));
-		max[1] = ft_max(max[1], ft_abs(points[i].iso_coord[Y]));
+		max[X] = ft_max(max[X], ft_abs(points[i].iso[X]));
+		max[Y] = ft_max(max[Y], ft_abs(points[i].iso[Y]));
 	}
-	scale = ft_min((win_width - 2 * margin_width) / (2 * max[0]),
-			(win_height - 2 * margin_height) / (2 * max[1])) * map->zoom;
+	scale = ft_min((win_width - 2 * margin_width) / (2 * max[X]),
+			(win_height - 2 * margin_height) / (2 * max[Y])) * map->zoom;
 	i = -1;
 	while (++i < map->length)
 	{
-		points[i].iso_coord[X] *= scale;
-		points[i].iso_coord[Y] *= scale;
+		points[i].iso[X] *= scale;
+		points[i].iso[Y] *= scale;
 	}
 }

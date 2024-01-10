@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:12 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/10 14:14:55 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/10 15:30:46 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ static void	map_to_img(t_mlx_data *data, t_map *map)
 		i++;
 	}
 	scale_map(map, map->points, WIN_WIDTH, WIN_HEIGHT);
-	center_map(map->points, map->length, WIN_WIDTH, WIN_HEIGHT);
+	center_map(map, map->points, WIN_WIDTH, WIN_HEIGHT);
 	draw_map_lines(data, map->points, map->cols, map->rows);
 }
 

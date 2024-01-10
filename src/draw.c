@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/09 12:49:29 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/09 13:04:23 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/10 16:30:57 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,10 +29,10 @@ static void	draw_line(t_mlx_data *data, t_point start, t_point end)
 	int		steps;
 	int		i;
 
-	pxl.x = start.iso_coord[X];
-	pxl.y = start.iso_coord[Y];
-	pxl.delta_x = end.iso_coord[X] - start.iso_coord[X];
-	pxl.delta_y = end.iso_coord[Y] - start.iso_coord[Y];
+	pxl.x = start.iso[X];
+	pxl.y = start.iso[Y];
+	pxl.delta_x = end.iso[X] - start.iso[X];
+	pxl.delta_y = end.iso[Y] - start.iso[Y];
 	if (ft_abs(pxl.delta_x) > ft_abs(pxl.delta_y))
 		steps = ft_abs(pxl.delta_x);
 	else 
@@ -42,7 +42,7 @@ static void	draw_line(t_mlx_data *data, t_point start, t_point end)
 	i = -1;
 	while (++i <= steps)
 	{
-		pxl.percent = percent(start.iso_coord[X], end.iso_coord[X], pxl.x);
+		pxl.percent = percent(start.iso[X], end.iso[X], pxl.x);
 		pxl.color = interpolate_color(start.hex_color, 
 				end.hex_color, pxl.percent);
 		img_pix_put(&(data->img), (int)pxl.x, (int)pxl.y, pxl.color);

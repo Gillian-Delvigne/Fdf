@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:06 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/10 15:11:18 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/10 16:40:17 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,13 +21,13 @@
 # include "../mlx/mlx.h"
 
 # define TITLE "Fdf by Gillian"
-# define ERR_ARGS "❌\033[0;31m Incorrect number of arguments, 1 is expected"
-# define ERR_MLX "❌\033[0;31m MLX initialization error. Please try again"
-# define ERR_WIN "❌\033[0;31m Unable to open graphic window. Please try again"
+# define ERR_ARGS "❌\033[0;31m Incorrect number of arguments, 1 is expected."
+# define ERR_MLX "❌\033[0;31m MLX initialization error. Please try again."
+# define ERR_WIN "❌\033[0;31m Unable to open graphic window. Please try again."
 # define ERR_OPEN "❌\033[0;31m Error opening the file. Check that it exists \
 and that you have rights to open it."
-# define ERR_READ "❌\033[0;31m Error reading the file"
-# define ERR_MEM "❌\033[0;31m Something went wrong with memory allocation"
+# define ERR_READ "❌\033[0;31m Error reading the file."
+# define ERR_MEM "❌\033[0;31m Something went wrong with memory allocation."
 
 // MACROS
 # define MARGIN 0.01f
@@ -47,6 +47,10 @@ enum e_fdf_macros
 	ON_EXPOSE = 12,
 	ON_DESTROY = 17,
 	ESC = 53,
+	ARROW_LEFT = 123,
+	ARROW_RIGHT = 124,
+	ARROW_DOWN = 125,
+	ARROW_UP = 126,
 	C_DEFAULT = 0x00C471ED,
 	C_UP = 0x00F64F59,
 	C_DOWN = 0x0012C2E9,
@@ -65,7 +69,7 @@ typedef enum e_bool
 typedef struct s_point
 {
 	float	coord[3];
-	float	iso_coord[3];
+	float	iso[3];
 	int		hex_color;
 }	t_point;
 
@@ -109,6 +113,8 @@ typedef struct s_map
 	double	map_width;
 	double	map_height;
 	int		zoom;
+	int		translate_x;
+	int		translate_y;
 }	t_map;
 
 typedef struct s_mlx_data
@@ -138,7 +144,7 @@ double	percent(int start, int end, int current);
 int		close_window(t_mlx_data *data);
 int		interpolate_color(int start_color, int end_color, double percentage);
 void	isometric_projection(t_point *point, float *z_scale);
-void	center_map(t_point *points, int length, int win_width, int win_height);
+void	center_map(t_map *map, t_point *points, int win_width, int win_height);
 void	scale_map(t_map *map, t_point *points, int win_width, int win_height);
 int		draw(t_mlx_data *data);
 int		handle_key_events(int keycode, t_mlx_data *data);
