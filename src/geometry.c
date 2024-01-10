@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/09 11:35:59 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/09 12:27:26 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/10 14:13:16 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ void	center_map(t_point *points, int length, int win_width, int win_height)
 }
 
 // Scale the map to fit the graphic window
-void	scale_map(t_point *points, int length, int win_width, int win_height)
+void	scale_map(t_map *map, t_point *points, int win_width, int win_height)
 {
 	float	max[2];
 	float	scale;
@@ -72,15 +72,15 @@ void	scale_map(t_point *points, int length, int win_width, int win_height)
 	max[0] = 0;
 	max[1] = 0;
 	i = -1;
-	while (++i < length)
+	while (++i < map->length)
 	{
 		max[0] = ft_max(max[0], ft_abs(points[i].iso_coord[X]));
 		max[1] = ft_max(max[1], ft_abs(points[i].iso_coord[Y]));
 	}
 	scale = ft_min((win_width - 2 * margin_width) / (2 * max[0]),
-			(win_height - 2 * margin_height) / (2 * max[1]));
+			(win_height - 2 * margin_height) / (2 * max[1])) * map->zoom;
 	i = -1;
-	while (++i < length)
+	while (++i < map->length)
 	{
 		points[i].iso_coord[X] *= scale;
 		points[i].iso_coord[Y] *= scale;

@@ -6,11 +6,19 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 15:22:16 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/09 13:05:10 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/10 15:09:30 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/fdf.h"
+
+int zoom(t_mlx_data *data) {
+    mlx_destroy_image(data->mlx, data->img.mlx_img);
+    create_img(data);
+    if (mlx_loop_hook(data->mlx, &draw, data))
+        return (close_window(data));
+    return (EXIT_SUCCESS);
+}
 
 int	close_window(t_mlx_data *data)
 {
@@ -19,21 +27,39 @@ int	close_window(t_mlx_data *data)
 	free_map(&data->map);
 	free(data->mlx);
 	exit(1);
+	return (EXIT_SUCCESS);
 }
 
 int	handle_key_events(int keycode, t_mlx_data *data)
 {
 	if (keycode == ESC)
 		close_window(data);
-	return (0);
+	return (EXIT_SUCCESS);
 }
 
 int	handle_mouse_events(int button, int x, int y, t_mlx_data *data)
 {
-	// test to silence the unused parameter warning
-	printf("%p\n", data->mlx);
-	printf("button : %d \n", button);
-	printf("x : %d \n", x);
-	printf("y : %d \n", y);
+	if (button == ZOOM_OUT)
+	{
+		if (data->map.zoom > 1)
+		{
+			data->map.zoom -= ZOOM_STEP;
+			ft_printf("ZOOM OUT : %d\n", data->map.zoom);
+		}
+		zoom(data);
+	}
+	if (button == ZOOM_IN)
+	{
+		data->map.zoom += ZOOM_STEP;
+		ft_printf("ZOOM IN : %d\n", data->map.zoom);
+		zoom(data);
+	}
+	if (button == Z_DEFAULT)
+	{
+		data->map.zoom = 1;
+		zoom(data);
+	}
+	if (button == 1)
+		ft_printf("clicked (%d, %d)\n", y, x);
 	return (EXIT_FAILURE);
 }

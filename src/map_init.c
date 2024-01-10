@@ -6,11 +6,17 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 12:32:38 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/28 13:37:39 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/10 12:53:03 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/fdf.h"
+
+static void	map_params(t_mlx_data *data)
+{
+	data->map.z_scale = 1;
+	data->map.zoom = 1;
+}
 
 void	map_init(const char *file, t_mlx_data *data)
 {
@@ -33,7 +39,7 @@ void	map_init(const char *file, t_mlx_data *data)
 		}
 	}
 	close(fd);
-	data->map.z_scale = 1;
+	map_params(data);
 	data->map.mtx = (int **)malloc((data->map.rows) * sizeof(int *));
 	data->map.colors = (int **)malloc((data->map.rows) * sizeof(char *));
 	if (!data->map.mtx || !data->map.colors)

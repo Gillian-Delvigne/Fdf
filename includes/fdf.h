@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:06 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/09 14:17:55 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/10 15:11:18 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ and that you have rights to open it."
 // MACROS
 # define MARGIN 0.01f
 
-enum e_macros
+enum e_fdf_macros
 {
 	WIN_WIDTH = 1200,
 	WIN_HEIGHT = 620,
@@ -49,13 +49,17 @@ enum e_macros
 	ESC = 53,
 	C_DEFAULT = 0x00C471ED,
 	C_UP = 0x00F64F59,
-	C_DOWN = 0x0012C2E9
+	C_DOWN = 0x0012C2E9,
+	ZOOM_IN = 4,
+	ZOOM_OUT = 5,
+	ZOOM_STEP = 1,
+	Z_DEFAULT = 3
 };
 
 typedef enum e_bool
 {
-	false,
-	true
+	false = 0,
+	true = 1
 }	t_bool;
 
 typedef struct s_point
@@ -104,6 +108,7 @@ typedef struct s_map
 	t_point	*points;
 	double	map_width;
 	double	map_height;
+	int		zoom;
 }	t_map;
 
 typedef struct s_mlx_data
@@ -134,7 +139,8 @@ int		close_window(t_mlx_data *data);
 int		interpolate_color(int start_color, int end_color, double percentage);
 void	isometric_projection(t_point *point, float *z_scale);
 void	center_map(t_point *points, int length, int win_width, int win_height);
-void	scale_map(t_point *points, int length, int win_width, int win_height);
+void	scale_map(t_map *map, t_point *points, int win_width, int win_height);
+int		draw(t_mlx_data *data);
 int		handle_key_events(int keycode, t_mlx_data *data);
 int		handle_mouse_events(int button, int x, int y, t_mlx_data *data);
 void	draw_map_lines(t_mlx_data *data, t_point *points, int cols, int rows);

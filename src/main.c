@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:12 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/09 16:19:59 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/10 14:14:55 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,12 +53,12 @@ static void	map_to_img(t_mlx_data *data, t_map *map)
 		isometric_projection(&map->points[i], &map->z_scale);
 		i++;
 	}
-	scale_map(map->points, map->length, WIN_WIDTH, WIN_HEIGHT);
+	scale_map(map, map->points, WIN_WIDTH, WIN_HEIGHT);
 	center_map(map->points, map->length, WIN_WIDTH, WIN_HEIGHT);
 	draw_map_lines(data, map->points, map->cols, map->rows);
 }
 
-static int	draw(t_mlx_data *data)
+int	draw(t_mlx_data *data)
 {
 	if (!data->win)
 		return (EXIT_FAILURE);
@@ -80,7 +80,8 @@ int	main(int argc, char const *argv[])
 	mlx_hook(data.win, ON_KEYDOWN, 0, handle_key_events, &data);
 	mlx_hook(data.win, ON_MOUSEDOWN, 0, handle_mouse_events, &data);
 	mlx_hook(data.win, ON_DESTROY, 0, close_window, &data);
-	mlx_loop_hook(data.mlx, &draw, &data);
+	if (mlx_loop_hook(data.mlx, &draw, &data))
+		return (close_window(&data));
 	mlx_loop(data.mlx);
 	return (0);
 }
