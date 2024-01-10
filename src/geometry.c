@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/09 11:35:59 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/10 16:47:55 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/10 21:46:57 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ void	isometric_projection(t_point *point, float *z_scale)
 	x = point->coord[X];
 	y = point->coord[Y];
 	z = point->coord[Z] * *(z_scale);
-	angle = 0.523599;
+	angle = ISO_RAD;
 	point->iso[X] = (x - y) * cos(angle);
 	point->iso[Y] = (x + y) * sin(angle) - z;
 }

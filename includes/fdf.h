@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:06 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/10 16:40:17 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/10 23:04:38 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,14 @@ and that you have rights to open it."
 # define ERR_READ "❌\033[0;31m Error reading the file."
 # define ERR_MEM "❌\033[0;31m Something went wrong with memory allocation."
 
+
 // MACROS
+// margin of 1% minimum
 # define MARGIN 0.01f
+// 30° in radians
+# define ISO_RAD 0.523599
+// 5° in radians
+# define ROT_RAD 0.0872665
 
 enum e_fdf_macros
 {
@@ -115,6 +121,7 @@ typedef struct s_map
 	int		zoom;
 	int		translate_x;
 	int		translate_y;
+	double	theta;
 }	t_map;
 
 typedef struct s_mlx_data
