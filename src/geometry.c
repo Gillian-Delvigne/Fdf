@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/09 11:35:59 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/10 21:46:57 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/11 11:55:34 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,5 +84,29 @@ void	scale_map(t_map *map, t_point *points, int win_width, int win_height)
 	{
 		points[i].iso[X] *= scale;
 		points[i].iso[Y] *= scale;
+	}
+}
+
+void	translate(int keycode, t_mlx_data *data)
+{
+	if (keycode == ARROW_LEFT)
+	{
+		data->map.translate_x -= TRANS_STEP;
+		transform(data);
+	}
+	if (keycode == ARROW_RIGHT)
+	{
+		data->map.translate_x += TRANS_STEP;
+		transform(data);
+	}
+	if (keycode == ARROW_DOWN)
+	{
+		data->map.translate_y += TRANS_STEP;
+		transform(data);
+	}
+	if (keycode == ARROW_UP)
+	{
+		data->map.translate_y -= TRANS_STEP;
+		transform(data);
 	}
 }

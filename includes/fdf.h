@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:06 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/10 23:04:38 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/11 11:58:35 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,8 @@ enum e_fdf_macros
 	ZOOM_IN = 4,
 	ZOOM_OUT = 5,
 	ZOOM_STEP = 1,
-	Z_DEFAULT = 3
+	Z_DEFAULT = 3,
+	TRANS_STEP = 10
 };
 
 typedef enum e_bool
@@ -121,7 +122,9 @@ typedef struct s_map
 	int		zoom;
 	int		translate_x;
 	int		translate_y;
-	double	theta;
+	double	theta_x;
+	double	theta_y;
+	double	theta_z;
 }	t_map;
 
 typedef struct s_mlx_data
@@ -144,6 +147,7 @@ void	throw_error(char *s);
 void	free_2d_array(int **arr, int size);
 void	fdf_init(t_mlx_data	*data);
 void	map_init(const char *file, t_mlx_data *data);
+void	map_params(t_mlx_data *data);
 void	parse_file(const char *file, t_mlx_data *data);
 void	create_img(t_mlx_data *data);
 int		get_col_sat(int start, int end, double percentage);
@@ -157,5 +161,11 @@ int		draw(t_mlx_data *data);
 int		handle_key_events(int keycode, t_mlx_data *data);
 int		handle_mouse_events(int button, int x, int y, t_mlx_data *data);
 void	draw_map_lines(t_mlx_data *data, t_point *points, int cols, int rows);
+void	translate(int keycode, t_mlx_data *data);
+void	rotate(t_map *map);
+void	rotate_x(t_point *point, double theta);
+void	rotate_y(t_point *point, double theta);
+void	rotate_z(t_point *point, double theta);
+int		transform(t_mlx_data *data);
 
 #endif

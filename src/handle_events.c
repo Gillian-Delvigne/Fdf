@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 15:22:16 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/10 23:12:41 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/11 11:56:56 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,59 +31,6 @@ int	close_window(t_mlx_data *data)
 	return (EXIT_SUCCESS);
 }
 
-void	translate(int keycode, t_mlx_data *data)
-{
-	if (keycode == ARROW_LEFT)
-	{
-		data->map.translate_x -= 5;
-		transform(data);
-	}
-	if (keycode == ARROW_RIGHT)
-	{
-		data->map.translate_x += 5;
-		transform(data);
-	}
-	if (keycode == ARROW_DOWN)
-	{
-		data->map.translate_y += 5;
-		transform(data);
-	}
-	if (keycode == ARROW_UP)
-	{
-		data->map.translate_y -= 5;
-		transform(data);
-	}
-}
-
-void	rotate_z(t_point *point, double theta)
-{
-	double	x_new;
-	double	y_new;
-
-	x_new = point->iso[X] * cos(theta) - point->iso[Y] * sin(theta);
-	y_new = point->iso[X] * sin(theta) + point->iso[Y] * cos(theta);
-	point->iso[X] = x_new;
-	point->iso[Y] = y_new;
-}
-
-void	rotate(int keycode, t_mlx_data *data)
-{
-	int	i;
-
-	if (keycode == 13)
-	{
-		data->map.theta += ROT_RAD;
-		i = -1;
-		while (++i < data->map.length)
-		{
-			printf("coord before: (%f,%f)\n", data->map.points[i].iso[X], data->map.points[i].iso[Y]);
-			rotate_z(&data->map.points[i], data->map.theta);
-			printf("coord after: (%f,%f)\n", data->map.points[i].iso[X], data->map.points[i].iso[Y]);
-		}
-		transform(data);
-	}
-}
-
 int	handle_key_events(int keycode, t_mlx_data *data)
 {
 	ft_printf("KEY : %d\n", keycode);
@@ -91,8 +38,41 @@ int	handle_key_events(int keycode, t_mlx_data *data)
 		close_window(data);
 	if (keycode >= ARROW_LEFT && keycode <= ARROW_UP)
 		translate(keycode, data);
-	if (keycode == 13)
-		rotate(keycode, data);
+	if (keycode == 6)
+	{
+		data->map.theta_z += ROT_RAD;
+		transform(data);
+	}
+	if (keycode == 0)
+	{
+		data->map.theta_z -= ROT_RAD;
+		transform(data);
+	}
+	if (keycode == 7)
+	{
+		data->map.theta_x += ROT_RAD;
+		transform(data);
+	}
+	if (keycode == 1)
+	{
+		data->map.theta_x -= ROT_RAD;
+		transform(data);
+	}
+	if (keycode == 16)
+	{
+		data->map.theta_y += ROT_RAD;
+		transform(data);
+	}
+	if (keycode == 4)
+	{
+		data->map.theta_y -= ROT_RAD;
+		transform(data);
+	}
+	if (keycode == 2)
+	{
+		map_params(data);
+		transform(data);
+	}
 	return (EXIT_SUCCESS);
 }
 

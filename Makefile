@@ -10,7 +10,7 @@ MINILIBX = $(MLX_DIRECTORY)/libmlx.a
 OBJS = $(SRC:.c=.o)
 BONUS_OBJS = $(BONUS:.c=.o)
 SRC = $(LIBFT_SRCS) src/main.c src/fdf_init.c src/map_init.c src/parse_file.c src/error.c src/utils.c src/utils2.c \
-src/create_img.c src/handle_events.c src/color.c src/geometry.c src/draw.c
+src/create_img.c src/handle_events.c src/color.c src/geometry.c src/geometry2.c src/draw.c
 COMPILATION_FLAG := 0
 GREEN = \033[0;32m
 WHITE = \033[0m
