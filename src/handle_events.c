@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 15:22:16 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/11 15:48:18 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/11 17:55:54 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,13 @@ int	close_window(t_mlx_data *data)
 	free(data->mlx);
 	exit(1);
 	return (EXIT_SUCCESS);
+}
+
+t_bool	is_valid_key(int keycode)
+{
+	if (keycode >= 1 && keycode <= 16)
+		return (true);
+	return (false);
 }
 
 int	handle_key_events(int keycode, t_mlx_data *data)
