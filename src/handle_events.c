@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 15:22:16 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/11 11:56:56 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/11 15:48:18 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,16 +38,6 @@ int	handle_key_events(int keycode, t_mlx_data *data)
 		close_window(data);
 	if (keycode >= ARROW_LEFT && keycode <= ARROW_UP)
 		translate(keycode, data);
-	if (keycode == 6)
-	{
-		data->map.theta_z += ROT_RAD;
-		transform(data);
-	}
-	if (keycode == 0)
-	{
-		data->map.theta_z -= ROT_RAD;
-		transform(data);
-	}
 	if (keycode == 7)
 	{
 		data->map.theta_x += ROT_RAD;
@@ -66,6 +56,16 @@ int	handle_key_events(int keycode, t_mlx_data *data)
 	if (keycode == 4)
 	{
 		data->map.theta_y -= ROT_RAD;
+		transform(data);
+	}
+	if (keycode == 6)
+	{
+		data->map.theta_z += ROT_RAD;
+		transform(data);
+	}
+	if (keycode == 0)
+	{
+		data->map.theta_z -= ROT_RAD;
 		transform(data);
 	}
 	if (keycode == 2)

@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:06 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/11 11:58:35 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/11 15:51:14 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,14 @@ enum e_fdf_macros
 	ZOOM_OUT = 5,
 	ZOOM_STEP = 1,
 	Z_DEFAULT = 3,
-	TRANS_STEP = 10
+	TRANS_STEP = 10,
+	ROT_X_F = 7,
+	ROT_X_B = 1,
+	ROT_Y_F = 16,
+	ROT_Y_B = 4,
+	ROT_Z_F = 6,
+	ROT_Z_B = 0,
+	ALL_DEFAULT = 2
 };
 
 typedef enum e_bool
