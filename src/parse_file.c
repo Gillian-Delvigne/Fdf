@@ -6,20 +6,20 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 13:45:23 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/09 16:17:56 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/12 16:59:47 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/fdf.h"
 
 // Shorten the open file process
-static int	open_file(const char *file)
+static int	open_file(const char *file, t_mlx_data *data)
 {
 	int	fd;
 
 	fd = open(file, O_RDONLY);
 	if (fd == -1)
-		throw_error(ERR_OPEN);
+		throw_error(ERR_OPEN, data);
 	return (fd);
 }
 
@@ -28,12 +28,15 @@ static void	trim_line(char *line)
 {
 	size_t	len;
 
+	if (!line)
+		return ;
 	len = ft_strlen(line);
 	while (!ft_isdigit(line[len]))
 		len--;
 	line[len + 1] = '\0';
 }
 
+// Define which color for a point
 static void	define_color(int *color, int z_value)
 {
 	if (z_value == 0)
@@ -44,6 +47,7 @@ static void	define_color(int *color, int z_value)
 		*(color) = C_DOWN;
 }
 
+// Fill Map matrix with all values
 static void	fill_matrix(int row, t_mlx_data *data, char **values)
 {
 	int		col;
@@ -76,7 +80,7 @@ void	parse_file(const char *file, t_mlx_data *data)
 	char	**values;
 	int		row;
 
-	fd = open_file(file);
+	fd = open_file(file, data);
 	row = 0;
 	while (1)
 	{
@@ -89,11 +93,11 @@ void	parse_file(const char *file, t_mlx_data *data)
 		data->map.mtx[row] = (int *)malloc(data->map.cols * sizeof(int));
 		data->map.colors[row] = (int *)malloc(data->map.cols * sizeof(int));
 		if (!data->map.mtx[row] || !data->map.colors[row])
-			throw_error(ERR_MEM);
+			throw_error(ERR_MEM, data);
 		fill_matrix(row, data, values);
 		row++;
+		free(line);
+		free_values(values);
 	}
-	free(line);
-	free_values(values);
 	close(fd);
 }

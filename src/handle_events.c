@@ -6,16 +6,34 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 15:22:16 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/12 12:20:17 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/12 16:54:46 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/fdf.h"
 
+static void	set_black(t_mlx_data *data)
+{
+	int	x;
+	int	y;
+
+	x = 0;
+	while (x < WIN_WIDTH)
+	{
+		y = 0;
+		while (y < WIN_HEIGHT) 
+		{
+			img_pix_put(&data->img, x, y, 0);
+			y++;
+		}
+		x++;
+	}
+}
+
 int	transform(t_mlx_data *data)
 {
-	mlx_destroy_image(data->mlx, data->img.mlx_img);
-	create_img(data);
+	mlx_clear_window(data->mlx, data->win);
+	set_black(data);
 	if (mlx_loop_hook(data->mlx, &draw, data))
 		return (close_window(data));
 	return (EXIT_SUCCESS);
@@ -28,7 +46,6 @@ int	close_window(t_mlx_data *data)
 	free_map(&data->map);
 	free(data->mlx);
 	exit(1);
-	return (EXIT_SUCCESS);
 }
 
 void	handle_rotations(int keycode, t_mlx_data *data)

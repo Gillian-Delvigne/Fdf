@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 09:50:44 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/28 15:33:31 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/12 14:29:36 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,16 +43,6 @@ void	free_2d_array(int **arr, int size)
 		free(arr);
 		arr = NULL;
 	}
-}
-
-void	free_map(t_map *map)
-{
-	if (!map)
-		return ;
-	free_2d_array(map->mtx, map->rows);
-	free_2d_array(map->colors, map->rows);
-	free(map->points);
-	map->points = NULL;
 }
 
 void	*free_values(char **values)

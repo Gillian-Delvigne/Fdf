@@ -6,21 +6,22 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:12 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/11 10:06:04 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/12 17:32:40 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/fdf.h"
 
-static int	fill_points(t_map *map)
+static int	fill_points(t_map *map, t_mlx_data *data)
 {
 	int	x;
 	int	y;
 	int	i;
 
+	// free(map->points); HAVE TO FIX THE LEAKS HERE
 	map->points = ft_calloc((map->cols * map->rows), sizeof(t_point));
 	if (!map->points)
-		return (0);
+		throw_error(ERR_MEM, data);
 	i = 0;
 	y = 0;
 	while (y < map->rows)
@@ -37,7 +38,7 @@ static int	fill_points(t_map *map)
 		}
 		y++;
 	}
-	return (1);
+	return (EXIT_SUCCESS);
 }
 
 // Draw the map on the image 
@@ -45,7 +46,7 @@ static void	map_to_img(t_mlx_data *data, t_map *map)
 {
 	int	i;
 
-	fill_points(map);
+	fill_points(map, data);
 	map->length = map->cols * map->rows;
 	i = 0;
 	while (i < map->length)
@@ -62,7 +63,7 @@ static void	map_to_img(t_mlx_data *data, t_map *map)
 int	draw(t_mlx_data *data)
 {
 	if (!data->win)
-		return (EXIT_FAILURE);
+		throw_error(ERR_WIN, data);
 	map_to_img(data, &data->map);
 	mlx_put_image_to_window(data->mlx, data->win, data->img.mlx_img, 0, 0);
 	return (EXIT_SUCCESS);
@@ -73,7 +74,7 @@ int	main(int argc, char const *argv[])
 	t_mlx_data	data;
 
 	if (argc != 2)
-		throw_error(ERR_ARGS);
+		throw_error(ERR_ARGS, &data);
 	fdf_init(&data);
 	map_init(argv[1], &data);
 	parse_file(argv[1], &data);
@@ -84,5 +85,5 @@ int	main(int argc, char const *argv[])
 	if (mlx_loop_hook(data.mlx, &draw, &data))
 		return (close_window(&data));
 	mlx_loop(data.mlx);
-	return (0);
+	return (EXIT_SUCCESS);
 }

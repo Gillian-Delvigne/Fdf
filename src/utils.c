@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/27 10:15:12 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/12 12:01:08 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/12 17:29:43 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,8 @@ int	ft_atoi_hex(const char *str)
 
 	nb = 0;
 	i = 0;
+	if (!str)
+		return (EXIT_FAILURE);
 	if (str[i] == '0' && str[i + 1] == 'x')
 	{
 		i += 2;

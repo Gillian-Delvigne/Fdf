@@ -1,5 +1,5 @@
 CC = gcc
-FLAGS = -Wall -Wextra -Werror -O3 -fsanitize=address -g
+FLAGS = -Wall -Wextra -Werror -g -g3 # -fsanitize=address
 MLX_DIRECTORY = mlx
 NAME = fdf
 BONUS = 

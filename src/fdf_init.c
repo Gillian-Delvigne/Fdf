@@ -6,18 +6,25 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 10:35:13 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/28 15:16:09 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/12 14:45:20 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/fdf.h"
 
+void	data_init(t_mlx_data *data)
+{
+	data->mlx = NULL;
+	data->win = NULL;
+}
+
 void	fdf_init(t_mlx_data *data)
 {
+	data_init(data);
 	data->mlx = mlx_init();
 	if (data->mlx == NULL)
-		throw_error(ERR_MLX);
+		throw_error(ERR_MLX, data);
 	data->win = mlx_new_window(data->mlx, WIN_WIDTH, WIN_HEIGHT, TITLE);
 	if (data->win == NULL)
-		throw_error(ERR_WIN);
+		throw_error(ERR_WIN, data);
 }

@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 12:32:38 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/11 11:20:04 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/12 15:42:17 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ void	map_init(const char *file, t_mlx_data *data)
 
 	fd = open(file, O_RDONLY);
 	if (fd == -1)
-		throw_error(ERR_OPEN);
+		throw_error(ERR_OPEN, data);
 	data->map.rows = 0;
 	while (1)
 	{
@@ -38,15 +38,13 @@ void	map_init(const char *file, t_mlx_data *data)
 		if (line == NULL)
 			break ;
 		if (line != NULL && line[0] != '\n')
-		{
 			data->map.rows++;
-			free(line);
-		}
+		free(line);
 	}
 	close(fd);
 	map_params(data);
 	data->map.mtx = (int **)malloc((data->map.rows) * sizeof(int *));
 	data->map.colors = (int **)malloc((data->map.rows) * sizeof(char *));
 	if (!data->map.mtx || !data->map.colors)
-		throw_error(ERR_MEM);
+		throw_error(ERR_MEM, data);
 }

@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:06 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/12 12:08:33 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/12 16:42:47 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -149,7 +149,7 @@ double	ft_min(double nb1, double nb2);
 double	ft_max(double nb1, double nb2);
 void	*free_values(char **values);
 void	free_map(t_map *map);
-void	throw_error(char *s);
+void	throw_error(char *s, t_mlx_data *data);
 void	free_2d_array(int **arr, int size);
 void	fdf_init(t_mlx_data	*data);
 void	map_init(const char *file, t_mlx_data *data);
@@ -164,6 +164,7 @@ void	isometric_projection(t_point *point, float *z_scale);
 void	center_map(t_map *map, t_point *points, int win_width, int win_height);
 void	scale_map(t_map *map, t_point *points, int win_width, int win_height);
 int		draw(t_mlx_data *data);
+void	img_pix_put(t_img *img, int x, int y, int color);
 int		handle_key_events(int keycode, t_mlx_data *data);
 int		handle_mouse_events(int button, int x, int y, t_mlx_data *data);
 t_bool	is_valid_key(int keycode);
