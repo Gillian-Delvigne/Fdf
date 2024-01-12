@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:06 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/11 15:51:14 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/12 12:08:33 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,6 @@
 and that you have rights to open it."
 # define ERR_READ "❌\033[0;31m Error reading the file."
 # define ERR_MEM "❌\033[0;31m Something went wrong with memory allocation."
-
 
 // MACROS
 // margin of 1% minimum
@@ -167,6 +166,7 @@ void	scale_map(t_map *map, t_point *points, int win_width, int win_height);
 int		draw(t_mlx_data *data);
 int		handle_key_events(int keycode, t_mlx_data *data);
 int		handle_mouse_events(int button, int x, int y, t_mlx_data *data);
+t_bool	is_valid_key(int keycode);
 void	draw_map_lines(t_mlx_data *data, t_point *points, int cols, int rows);
 void	translate(int keycode, t_mlx_data *data);
 void	rotate(t_map *map);

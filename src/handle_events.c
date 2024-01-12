@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 15:22:16 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/11 17:55:54 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/12 12:20:17 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,53 +31,44 @@ int	close_window(t_mlx_data *data)
 	return (EXIT_SUCCESS);
 }
 
-t_bool	is_valid_key(int keycode)
+void	handle_rotations(int keycode, t_mlx_data *data)
 {
-	if (keycode >= 1 && keycode <= 16)
-		return (true);
-	return (false);
+	if (keycode == ROT_X_F)
+		data->map.theta_x += ROT_RAD;
+	if (keycode == ROT_X_B)
+		data->map.theta_x -= ROT_RAD;
+	if (keycode == ROT_Y_F)
+		data->map.theta_y += ROT_RAD;
+	if (keycode == ROT_Y_B)
+		data->map.theta_y -= ROT_RAD;
+	if (keycode == ROT_Z_F)
+		data->map.theta_z += ROT_RAD;
+	if (keycode == ROT_Z_B)
+		data->map.theta_z -= ROT_RAD;
+	transform(data);
 }
 
 int	handle_key_events(int keycode, t_mlx_data *data)
 {
-	ft_printf("KEY : %d\n", keycode);
 	if (keycode == ESC)
 		close_window(data);
 	if (keycode >= ARROW_LEFT && keycode <= ARROW_UP)
 		translate(keycode, data);
-	if (keycode == 7)
-	{
-		data->map.theta_x += ROT_RAD;
-		transform(data);
-	}
-	if (keycode == 1)
-	{
-		data->map.theta_x -= ROT_RAD;
-		transform(data);
-	}
-	if (keycode == 16)
-	{
-		data->map.theta_y += ROT_RAD;
-		transform(data);
-	}
-	if (keycode == 4)
-	{
-		data->map.theta_y -= ROT_RAD;
-		transform(data);
-	}
-	if (keycode == 6)
-	{
-		data->map.theta_z += ROT_RAD;
-		transform(data);
-	}
-	if (keycode == 0)
-	{
-		data->map.theta_z -= ROT_RAD;
-		transform(data);
-	}
-	if (keycode == 2)
+	if (is_valid_key(keycode))
+		handle_rotations(keycode, data);
+	if (keycode == ALL_DEFAULT)
 	{
 		map_params(data);
+		transform(data);
+	}
+	if (keycode == 69)
+	{
+		data->map.z_scale++;
+		transform(data);
+	}
+	if (keycode == 78)
+	{
+		data->map.z_scale--;
 		transform(data);
 	}
 	return (EXIT_SUCCESS);
