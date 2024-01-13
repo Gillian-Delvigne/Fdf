@@ -6,29 +6,11 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 15:22:16 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/12 16:54:46 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/13 21:59:36 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/fdf.h"
-
-static void	set_black(t_mlx_data *data)
-{
-	int	x;
-	int	y;
-
-	x = 0;
-	while (x < WIN_WIDTH)
-	{
-		y = 0;
-		while (y < WIN_HEIGHT) 
-		{
-			img_pix_put(&data->img, x, y, 0);
-			y++;
-		}
-		x++;
-	}
-}
 
 int	transform(t_mlx_data *data)
 {

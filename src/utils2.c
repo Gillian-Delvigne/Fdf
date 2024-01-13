@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 09:50:44 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/12 14:29:36 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/13 21:57:08 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ double	ft_min(double nb1, double nb2)
 {
 	if (nb1 < nb2)
 		return (nb1);
-	else 
+	else
 		return (nb2);
 }
 
@@ -24,7 +24,7 @@ double	ft_max(double nb1, double nb2)
 {
 	if (nb1 > nb2)
 		return (nb1);
-	else 
+	else
 		return (nb2);
 }
 

@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:12 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/12 17:32:40 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/13 21:36:55 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,6 @@ static int	fill_points(t_map *map, t_mlx_data *data)
 	int	y;
 	int	i;
 
-	// free(map->points); HAVE TO FIX THE LEAKS HERE
 	map->points = ft_calloc((map->cols * map->rows), sizeof(t_point));
 	if (!map->points)
 		throw_error(ERR_MEM, data);
@@ -58,6 +57,8 @@ static void	map_to_img(t_mlx_data *data, t_map *map)
 	center_map(map, map->points, WIN_WIDTH, WIN_HEIGHT);
 	rotate(map);
 	draw_map_lines(data, map->points, map->cols, map->rows);
+	free(map->points);
+	map->points = NULL;
 }
 
 int	draw(t_mlx_data *data)

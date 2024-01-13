@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 12:14:35 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/12 14:36:01 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/13 22:01:37 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,19 @@ void	throw_error(char *s, t_mlx_data *data)
 	free(data->win);
 	free_map(&data->map);
 	free_img(&data->img);
+	ft_putendl_fd(s, 2);
+	exit(EXIT_FAILURE);
+}
+
+void	throw_error_parsing(char *s, t_mlx_data *data,
+char	**values, char	*line)
+{
+	free(data->mlx);
+	free(data->win);
+	free_map(&data->map);
+	free_img(&data->img);
+	free_values(values);
+	free(line);
 	ft_putendl_fd(s, 2);
 	exit(EXIT_FAILURE);
 }

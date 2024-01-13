@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 10:35:13 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/12 14:45:20 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/13 20:26:40 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,9 @@ void	data_init(t_mlx_data *data)
 {
 	data->mlx = NULL;
 	data->win = NULL;
+	data->map.points = NULL;
+	data->map.mtx = NULL;
+	data->map.colors = NULL;
 }
 
 void	fdf_init(t_mlx_data *data)

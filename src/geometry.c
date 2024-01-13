@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/09 11:35:59 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/11 11:55:34 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/13 21:58:09 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,9 +51,9 @@ void	center_map(t_map *map, t_point *points, int win_width, int win_height)
 	i = -1;
 	while (++i < map->length)
 	{
-		points[i].iso[X] = (win_width / 2) - edges.center[X] 
+		points[i].iso[X] = (win_width / 2) - edges.center[X]
 			+ points[i].iso[X] + map->translate_x;
-		points[i].iso[Y] = (win_height / 2) - edges.center[Y] 
+		points[i].iso[Y] = (win_height / 2) - edges.center[Y]
 			+ points[i].iso[Y] + map->translate_y;
 	}
 }

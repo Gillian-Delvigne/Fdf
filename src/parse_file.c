@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 13:45:23 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/12 16:59:47 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/13 21:42:52 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,11 +93,11 @@ void	parse_file(const char *file, t_mlx_data *data)
 		data->map.mtx[row] = (int *)malloc(data->map.cols * sizeof(int));
 		data->map.colors[row] = (int *)malloc(data->map.cols * sizeof(int));
 		if (!data->map.mtx[row] || !data->map.colors[row])
-			throw_error(ERR_MEM, data);
+			throw_error_parsing(ERR_MEM, data, values, line);
 		fill_matrix(row, data, values);
-		row++;
 		free(line);
 		free_values(values);
+		row++;
 	}
 	close(fd);
 }
