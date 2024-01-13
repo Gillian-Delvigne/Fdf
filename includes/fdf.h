@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:06 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/12 16:42:47 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/13 22:00:50 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -150,6 +150,8 @@ double	ft_max(double nb1, double nb2);
 void	*free_values(char **values);
 void	free_map(t_map *map);
 void	throw_error(char *s, t_mlx_data *data);
+void	throw_error_parsing(char *s, t_mlx_data *data,
+			char	**values, char	*line);
 void	free_2d_array(int **arr, int size);
 void	fdf_init(t_mlx_data	*data);
 void	map_init(const char *file, t_mlx_data *data);
@@ -158,6 +160,7 @@ void	parse_file(const char *file, t_mlx_data *data);
 void	create_img(t_mlx_data *data);
 int		get_col_sat(int start, int end, double percentage);
 double	percent(int start, int end, int current);
+void	set_black(t_mlx_data *data);
 int		close_window(t_mlx_data *data);
 int		interpolate_color(int start_color, int end_color, double percentage);
 void	isometric_projection(t_point *point, float *z_scale);
