@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/09 11:35:59 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/13 21:58:09 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/14 21:51:05 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,17 +58,31 @@ void	center_map(t_map *map, t_point *points, int win_width, int win_height)
 	}
 }
 
+static float	calculate_scale(int win_width, int win_height,
+float *max, t_map *map)
+{
+	float	scale;
+	float	margin_width;
+	float	margin_height;
+
+	margin_width = win_width * MARGIN;
+	margin_height = win_height * MARGIN;
+	if (max[X] == 0)
+		max[X] = 1.0f;
+	if (max[Y] == 0)
+		max[Y] = 1.0f;
+	scale = ft_min((win_width - 2 * margin_width) / (2 * max[X]),
+			(win_height - 2 * margin_height) / (2 * max[Y])) * map->zoom;
+	return (scale);
+}
+
 // Scale the map to fit the graphic window
 void	scale_map(t_map *map, t_point *points, int win_width, int win_height)
 {
 	float	max[2];
 	float	scale;
-	float	margin_width;
-	float	margin_height;
 	int		i;
 
-	margin_width = win_width * MARGIN;
-	margin_height = win_height * MARGIN;
 	max[X] = 0;
 	max[Y] = 0;
 	i = -1;
@@ -77,8 +91,7 @@ void	scale_map(t_map *map, t_point *points, int win_width, int win_height)
 		max[X] = ft_max(max[X], ft_abs(points[i].iso[X]));
 		max[Y] = ft_max(max[Y], ft_abs(points[i].iso[Y]));
 	}
-	scale = ft_min((win_width - 2 * margin_width) / (2 * max[X]),
-			(win_height - 2 * margin_height) / (2 * max[Y])) * map->zoom;
+	scale = calculate_scale(win_width, win_height, max, map);
 	i = -1;
 	while (++i < map->length)
 	{
