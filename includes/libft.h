@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/10/12 14:34:24 by gdelvign          #+#    #+#             */
-/*   Updated: 2023/12/12 16:07:22 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/15 20:30:06 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ typedef struct s_list
 	struct s_list	*next;
 }	t_list;
 
-// ----- PRINTF ----- //
+// ----- LIBFT ----- //
 int		ft_isalpha(int c);
 int		ft_isdigit(int c);
 int		ft_isalnum(int c);
