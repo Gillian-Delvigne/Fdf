@@ -6,11 +6,21 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 12:14:35 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/15 14:53:30 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/15 17:14:57 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/fdf.h"
+
+static void	free_img(t_img *img)
+{
+	if (!img)
+		return ;
+	free(img->mlx_img);
+	img->mlx_img = NULL;
+	free(img->addr);
+	img->addr = NULL;
+}
 
 void	free_map(t_map *map)
 {
@@ -20,16 +30,6 @@ void	free_map(t_map *map)
 	free_2d_array(map->colors, map->rows);
 	free(map->points);
 	map->points = NULL;
-}
-
-void	free_img(t_img *img)
-{
-	if (!img)
-		return ;
-	free(img->mlx_img);
-	img->mlx_img = NULL;
-	free(img->addr);
-	img->addr = NULL;
 }
 
 void	throw_error(char *s, t_mlx_data *data)

@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:06 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/15 09:59:59 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/15 17:55:53 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,9 +101,9 @@ typedef struct s_pixel
 
 typedef struct s_edges
 {
-	float	min[2];
-	float	max[2];
-	float	center[2];
+	float	min[3];
+	float	max[3];
+	float	center[3];
 }	t_edges;
 
 typedef struct s_img
@@ -142,42 +142,68 @@ typedef struct s_mlx_data
 	t_img	img;
 }	t_mlx_data;
 
-int		ft_arr_len(char **arr);
-int		ft_is_digit_hex(char c, char *base);
-int		ft_atoi_hex(const char *str);
-int		ft_abs(int nb);
-double	ft_min(double nb1, double nb2);
-double	ft_max(double nb1, double nb2);
-void	*free_values(char **values);
+// Functions in main.c
+int		draw(t_mlx_data *data);
+
+// Functions in fdf_init.c
+void	fdf_init(t_mlx_data	*data);
+
+// Functions in parse_file.c
+void	parse_file(const char *file, t_mlx_data *data);
+
+// Functions in create_img.c
+void	create_img(t_mlx_data *data);
+
+// Functions in draw.c
+void	img_pix_put(t_img *img, int x, int y, int color);
+void	draw_map_lines(t_mlx_data *data, t_point *points, int cols, int rows);
+
+// Functions in color.c
+int		get_col_sat(int start, int end, double percentage);
+double	percent(int start, int end, int current);
+int		interpolate_color(int start_color, int end_color, double percentage);
+void	set_black(t_mlx_data *data);
+
+// Functions in geometry.c
+void	isometric_projection(t_point *point, float *z_scale);
+t_edges	calculate_edges(t_point *points, int length);
+void	center_map(t_map *map, t_point *points, int win_width, int win_height);
+void	scale_map(t_map *map, t_point *points, int win_width, int win_height);
+
+// Functions in geometry2.c
+void	rotate_x(t_point *point, double theta, t_edges *edges);
+void	rotate_y(t_point *point, double theta, t_edges *edges);
+void	rotate_z(t_point *point, double theta, t_edges *edges);
+void	rotate(t_map *map);
+void	translate(int keycode, t_mlx_data *data);
+
+// Functions in error.c
 void	free_map(t_map *map);
 void	throw_error(char *s, t_mlx_data *data);
 void	throw_error_parsing(char *s, t_mlx_data *data,
 			char	**values, char	*line);
-void	free_2d_array(int **arr, int size);
-void	fdf_init(t_mlx_data	*data);
-void	map_init(const char *file, t_mlx_data *data);
+
+// Functions in map_init.c	
 void	map_params(t_mlx_data *data);
-void	parse_file(const char *file, t_mlx_data *data);
-void	create_img(t_mlx_data *data);
-int		get_col_sat(int start, int end, double percentage);
-double	percent(int start, int end, int current);
-void	set_black(t_mlx_data *data);
+void	map_init(const char *file, t_mlx_data *data);
+
+// Functions in handle_events.c
+int		transform(t_mlx_data *data);
 int		close_window(t_mlx_data *data);
-int		interpolate_color(int start_color, int end_color, double percentage);
-void	isometric_projection(t_point *point, float *z_scale);
-void	center_map(t_map *map, t_point *points, int win_width, int win_height);
-void	scale_map(t_map *map, t_point *points, int win_width, int win_height);
-int		draw(t_mlx_data *data);
-void	img_pix_put(t_img *img, int x, int y, int color);
 int		handle_key_events(int keycode, t_mlx_data *data);
 int		handle_mouse_events(int button, int x, int y, t_mlx_data *data);
+
+// Functions in utils.c
+int		ft_arr_len(char **arr);
+int		ft_is_digit_hex(char c, char *base);
+int		ft_atoi_hex(const char *str);
+int		ft_abs(int nb);
 t_bool	is_valid_key(int keycode);
-void	draw_map_lines(t_mlx_data *data, t_point *points, int cols, int rows);
-void	translate(int keycode, t_mlx_data *data);
-void	rotate(t_map *map);
-void	rotate_x(t_point *point, double theta);
-void	rotate_y(t_point *point, double theta);
-void	rotate_z(t_point *point, double theta);
-int		transform(t_mlx_data *data);
+
+// Functions in utils2.c
+double	ft_min(double nb1, double nb2);
+double	ft_max(double nb1, double nb2);
+void	free_2d_array(int **arr, int size);
+void	*free_values(char **values);
 
 #endif
