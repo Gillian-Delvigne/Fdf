@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:12 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/14 21:52:21 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/15 14:57:44 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,17 @@ static int	fill_points(t_map *map, t_mlx_data *data)
 	return (EXIT_SUCCESS);
 }
 
+static void	put_1pixel(t_mlx_data *data, t_map *map)
+{
+	int	color;
+
+	if (map->colors[0][0])
+		color = map->colors[0][0];
+	else
+		color = C_DEFAULT;
+	img_pix_put(&data->img, WIN_WIDTH / 2, WIN_HEIGHT / 2, color);
+}
+
 // Draw the map on the image 
 static void	map_to_img(t_mlx_data *data, t_map *map)
 {
@@ -48,15 +59,22 @@ static void	map_to_img(t_mlx_data *data, t_map *map)
 	fill_points(map, data);
 	map->length = map->cols * map->rows;
 	i = 0;
-	while (i < map->length)
+	if (data->map.length == 0)
+		throw_error(ERR_MAP, data);
+	if (map->rows == 1 && map->cols == 1)
+		put_1pixel(data, map);
+	else
 	{
-		isometric_projection(&map->points[i], &map->z_scale);
-		i++;
+		while (i < map->length)
+		{
+			isometric_projection(&map->points[i], &map->z_scale);
+			i++;
+		}
+		scale_map(map, map->points, WIN_WIDTH, WIN_HEIGHT);
+		center_map(map, map->points, WIN_WIDTH, WIN_HEIGHT);
+		rotate(map);
+		draw_map_lines(data, map->points, map->cols, map->rows);
 	}
-	scale_map(map, map->points, WIN_WIDTH, WIN_HEIGHT);
-	center_map(map, map->points, WIN_WIDTH, WIN_HEIGHT);
-	rotate(map);
-	draw_map_lines(data, map->points, map->cols, map->rows);
 	free(map->points);
 	map->points = NULL;
 }
