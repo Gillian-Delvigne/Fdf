@@ -1,73 +1,134 @@
-CC = gcc
-FLAGS = -Wall -Wextra -Werror -g -g3 # -fsanitize=address
-MLX_DIRECTORY = mlx
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2024/01/16 09:43:15 by gdelvign          #+#    #+#              #
+#    Updated: 2024/01/16 20:35:59 by gdelvign         ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
+# **************************************************************************** #
+# 							Name of the executable							   #
+# **************************************************************************** #
+
 NAME = fdf
-BONUS = 
-LIBRARIES = -lm -L$(MLX_DIRECTORY) -lmlx -framework OpenGL -framework AppKit
-INCLUDES = -I/includes -I$(MLX_DIRECTORY)
-MINILIBX = $(MLX_DIRECTORY)/libmlx.a
 
-# Source files
-LIBFT_SRCS = ft_isalpha.c ft_isdigit.c ft_isalnum.c ft_isascii.c ft_isprint.c ft_strlen.c ft_memset.c ft_bzero.c \
-ft_memcpy.c ft_memmove.c ft_strlcpy.c ft_strlcat.c ft_toupper.c ft_tolower.c ft_strchr.c ft_strrchr.c \
-ft_strncmp.c ft_memchr.c ft_memcmp.c ft_strnstr.c ft_atoi.c ft_calloc.c ft_strdup.c ft_substr.c \
-ft_strjoin.c ft_strtrim.c ft_split.c ft_itoa.c ft_strmapi.c ft_striteri.c ft_putchar_fd.c ft_putstr_fd.c \
-ft_putendl_fd.c ft_putnbr_fd.c ft_lstnew_bonus.c ft_lstadd_front_bonus.c ft_lstsize_bonus.c \
-ft_lstlast_bonus.c ft_lstadd_back_bonus.c ft_lstdelone_bonus.c ft_lstclear_bonus.c ft_lstiter_bonus.c ft_lstmap_bonus.c \
-ft_printf.c ft_putchar.c ft_putstr.c ft_putnbr.c ft_putuint.c ft_putnbrbase.c ft_putaddress.c ft_putulong.c \
-ft_printchar.c ft_printstr.c ft_printnbr.c ft_printuint.c ft_printaddress.c ft_printhex.c get_next_line.c get_next_line_utils.c
+# **************************************************************************** #
+# 								  File paths								   #
+# **************************************************************************** #
 
-SRC = $(addprefix src/, $(addprefix libft/,$(LIBFT_SRCS)) main.c fdf_init.c map_init.c parse_file.c error.c utils.c utils2.c \
-create_img.c handle_events.c color.c geometry.c geometry2.c draw.c)
+LFT_PATH = libft/
+MLX_PATH = mlx/
+INCLUDES = includes/
+SRCDIR 	 = src/
+OBJDIR 	 = objs/
 
-# Object files
-OBJS = $(SRC:.c=.o)
-BONUS_OBJS = $(BONUS:.c=.o)
+# **************************************************************************** #
+# 							  Librairies needed								   #
+# **************************************************************************** #
 
+LIBFT = libft.a
+MLX   = libmlx.a
+
+# **************************************************************************** #
+# 							  	Source files								   #
+# **************************************************************************** #
+
+SRC = 	$(SRCDIR)main.c \
+		$(SRCDIR)fdf_init.c \
+		$(SRCDIR)map_init.c \
+		$(SRCDIR)parse_file.c \
+		$(SRCDIR)error.c \
+		$(SRCDIR)utils.c \
+		$(SRCDIR)utils2.c \
+		$(SRCDIR)create_img.c \
+		$(SRCDIR)handle_events.c \
+		$(SRCDIR)color.c \
+		$(SRCDIR)geometry.c \
+		$(SRCDIR)geometry2.c \
+		$(SRCDIR)draw.c \
+
+# **************************************************************************** #
+# 							  	Object files								   #
+# **************************************************************************** #
+
+OBJ = $(SRC:$(SRCDIR)%.c=$(OBJDIR)%.o)
 # Dependency files
-DEP = $(OBJS:.o=.d)
-
-# Compilation flags for dependency generation
-DEP_FLAGS = -MMD -MP
-
-GREEN = \033[0;32m
-WHITE = \033[0m
-
-# Phony targets
-.PHONY: all bonus clean fclean re
-
-# Main targets
-all: $(NAME)
-
-$(NAME): $(MINILIBX) $(OBJS)
-	@$(CC) $(FLAGS) $(OBJS) $(LIBRARIES) -o $(NAME)
-	@echo "$(GREEN)Compilation success !$(WHITE)"
-
-bonus: $(OBJS) $(BONUS_OBJS)
-	@$(CC) $(FLAGS) $(OBJS) $(BONUS_OBJS) $(LIBRARIES) -o $(NAME)
-
+DEP = $(OBJ:.o=.d)
 # Include the dependency files
 -include $(DEP)
 
-# Rule to create object files and their dependencies
-.c.o:
-	@$(CC) $(FLAGS) $(DEP_FLAGS) -c $< -o $@ $(INCLUDES)
+# **************************************************************************** #
+# 							  Compilation flags								   #
+# **************************************************************************** #
 
-# Rule to make the MINILIBX library
-$(MINILIBX):
-	@echo "$(NAME): Creating $(MINILIBX)..."
-	@$(MAKE) -sC $(MLX_DIRECTORY)
+CC = gcc
+CFLAGS = -Wall -Wextra -Werror -O3# -g -g3 -fsanitize=address
+LFLAGS = -lm -lft -lmlx -framework OpenGL -framework AppKit
+# Compilation flags for dependency generation
+DEP_FLAGS = -MMD -MP
 
-# Cleaning rules
+
+# **************************************************************************** #
+# 							  	   Colors	    							   #
+# **************************************************************************** #
+
+GREEN = \033[0;32m
+CYAN = \033[36;1m
+YELLOW	= \033[33;1m
+WHITE = \033[0m
+
+# **************************************************************************** #
+# 							  	   Rules	    							   #
+# **************************************************************************** #
+
+all: start_compilation $(NAME) end_compilation
+
+start_compilation:
+	@printf "\n$(YELLOW)Compiling...$(WHITE)\n"
+
+end_compilation:
+	@printf "$(GREEN)Compilation succesfull!$(WHITE)\n"
+
+$(OBJDIR)%.o: $(SRCDIR)%.c
+	@mkdir -p $(OBJDIR)
+	$(CC) $(CFLAGS) $(DEP_FLAGS) -I $(INCLUDES) -c $< -o $@
+	
+$(NAME): $(OBJ) $(LIBFT) $(MLX)
+	@printf "\n$(CYAN)Generating project executable...$(WHITE)\n"
+	$(CC) $(CFLAGS) $(LFLAGS) $(OBJ) -L $(LFT_PATH) -L $(MLX_PATH) -o $(NAME)
+
+$(LIBFT):
+	@printf "\n$(CYAN)Generating Libft...$(WHITE)\n"
+	@make -C $(LFT_PATH)
+	@printf "$(GREEN)Libft created!$(WHITE)\n"
+
+$(MLX):
+	@printf "\n$(CYAN)Generating MiniLibX...$(WHITE)\n"
+	@make -C $(MLX_PATH)
+	@printf "$(GREEN)MiniLibX created!$(WHITE)\n"
+
+bonus: all
+
 clean: 
-	@echo "Deleting object files..."
-	@rm -f $(OBJS) $(BONUS_OBJS) $(DEP)
-	@find $(MLX_DIRECTORY) -name "*.o" -type f -delete
-	@echo "$(GREEN)Object files were deleted.$(WHITE)"
+	@printf "\n$(CYAN)Deleting object files...$(WHITE)\n"
+	@make clean -C $(LFT_PATH)
+	@rm -rf $(OBJDIR)
+	@find $(MLX_PATH) -name "*.o" -type f -delete
+	@printf "$(GREEN)Object files were deleted.$(WHITE)\n"
 
 fclean: clean
+	@printf "\n$(CYAN)Cleaning all...$(WHITE)\n"
 	@rm -f $(NAME)
-	@rm -f $(MINILIBX)
-	@echo "$(GREEN)$(NAME) was deleted.$(WHITE)"
+	@make fclean -C $(LFT_PATH)
+	@make clean -C $(MLX_PATH)
+	@printf "$(GREEN)$(NAME) was deleted.$(WHITE)"
 
 re: fclean all
+
+rebonus: fclean bonus
+
+.PHONY: all bonus clean fclean re rebonus

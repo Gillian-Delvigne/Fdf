@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 15:22:16 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/15 17:46:13 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/16 14:58:47 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,10 +40,6 @@ static void	handle_rotations(int keycode, t_mlx_data *data)
 		data->map.theta_y += ROT_RAD;
 	if (keycode == ROT_Y_B)
 		data->map.theta_y -= ROT_RAD;
-	if (keycode == ROT_Z_F)
-		data->map.theta_z += ROT_RAD;
-	if (keycode == ROT_Z_B)
-		data->map.theta_z -= ROT_RAD;
 	transform(data);
 }
 

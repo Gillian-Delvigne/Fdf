@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/27 10:15:12 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/12 17:29:43 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/16 20:30:37 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,11 @@ int	ft_abs(int nb)
 
 t_bool	is_valid_key(int keycode)
 {
-	if (keycode >= 0 && keycode <= 16)
+	if (keycode == ROT_X_F
+		|| keycode == ROT_X_B
+		|| keycode == ROT_Y_F
+		|| keycode == ROT_Y_B)
 		return (true);
 	return (false);
 }
+// test

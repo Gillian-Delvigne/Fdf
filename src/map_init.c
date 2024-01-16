@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 12:32:38 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/14 19:31:40 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/16 14:58:14 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@ void	map_params(t_mlx_data *data)
 	data->map.translate_y = 0;
 	data->map.theta_x = 0;
 	data->map.theta_y = 0;
-	data->map.theta_z = 0;
 }
 
 void	map_init(const char *file, t_mlx_data *data)

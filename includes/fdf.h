@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:06 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/15 20:35:08 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/16 14:59:07 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,13 @@
 # include <fcntl.h>
 # include <errno.h>
 # include <string.h>
-# include "libft.h"
+# include "../libft/libft.h"
 # include "../mlx/mlx.h"
 
+// Title of the graphic window
 # define TITLE "Fdf by Gillian"
+
+// Error messages format
 # define ERR_ARGS "❌\033[0;31m Incorrect number of arguments, 1 is expected."
 # define ERR_MLX "❌\033[0;31m MLX initialization error. Please try again."
 # define ERR_WIN "❌\033[0;31m Unable to open graphic window. Please try again."
@@ -31,11 +34,11 @@ and that you have rights to open it."
 # define ERR_MAP "❌\033[0;31m Fdf file seems to be empty."
 
 // MACROS
-// margin of 1% minimum
+// margin of 1% minimum for map scaling
 # define MARGIN 0.01f
-// 30° in radians
+// 30° in radians for isometric projection
 # define ISO_RAD 0.523599
-// 5° in radians
+// 5° in radians for map rotations
 # define ROT_RAD 0.0872665
 
 enum e_fdf_macros
@@ -69,8 +72,6 @@ enum e_fdf_macros
 	ROT_X_B = 1,
 	ROT_Y_F = 16,
 	ROT_Y_B = 4,
-	ROT_Z_F = 6,
-	ROT_Z_B = 0,
 	ALL_DEFAULT = 2
 };
 
@@ -131,7 +132,6 @@ typedef struct s_map
 	int		translate_y;
 	double	theta_x;
 	double	theta_y;
-	double	theta_z;
 }	t_map;
 
 typedef struct s_mlx_data
@@ -173,7 +173,6 @@ void	scale_map(t_map *map, t_point *points, int win_width, int win_height);
 // Functions in geometry2.c
 void	rotate_x(t_point *point, double theta, t_edges *edges);
 void	rotate_y(t_point *point, double theta, t_edges *edges);
-void	rotate_z(t_point *point, double theta, t_edges *edges);
 void	rotate(t_map *map);
 void	translate(int keycode, t_mlx_data *data);
 
