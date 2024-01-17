@@ -6,7 +6,7 @@
 #    By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/01/16 09:43:15 by gdelvign          #+#    #+#              #
-#    Updated: 2024/01/17 10:31:14 by gdelvign         ###   ########.fr        #
+#    Updated: 2024/01/17 12:34:41 by gdelvign         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -98,11 +98,9 @@ $(NAME): $(OBJ) $(LIBFT) $(MLX)
 	@printf "\n$(CYAN)Generating project executable...$(WHITE)\n"
 	@$(CC) $(CFLAGS) $(LFLAGS) $(OBJ) -L $(LFT_PATH) -L $(MLX_PATH) -o $(NAME)
 
-$(OBJDIR)%.o: $(SRCDIR)%.c $(MKDIR)
-	$(CC) $(CFLAGS) $(DEP_FLAGS) -I $(INCLUDES) -c $< -o $@
-
-$(MKDIR): 
+$(OBJDIR)%.o: $(SRCDIR)%.c
 	@mkdir -p $(OBJDIR)
+	@$(CC) $(CFLAGS) $(DEP_FLAGS) -I $(INCLUDES) -c $< -o $@
 
 $(LIBFT):
 	@printf "\n$(CYAN)Generating Libft...$(WHITE)\n"
