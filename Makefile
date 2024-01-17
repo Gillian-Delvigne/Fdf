@@ -6,7 +6,7 @@
 #    By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/01/16 09:43:15 by gdelvign          #+#    #+#              #
-#    Updated: 2024/01/17 12:34:41 by gdelvign         ###   ########.fr        #
+#    Updated: 2024/01/17 16:46:28 by gdelvign         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -20,11 +20,11 @@ NAME = fdf
 # 								  File paths								   #
 # **************************************************************************** #
 
-LFT_PATH = libft/
-MLX_PATH = mlx/
-INCLUDES = includes/
-SRCDIR 	 = src/
-OBJDIR 	 = objs/
+LFT_PATH 	= ./libft/
+MLX_PATH 	= ./mlx/
+INCLUDES 	= ./includes/
+SRCDIR		= ./src/
+BUILD_DIR  	= ./.build/
 
 # **************************************************************************** #
 # 							  Librairies needed								   #
@@ -57,19 +57,16 @@ SRC = 	$(addprefix $(SRCDIR), \
 # 							  	Object files								   #
 # **************************************************************************** #
 
-OBJ = $(SRC:$(SRCDIR)%.c=$(OBJDIR)%.o)
-# Dependency files
-DEP = $(OBJ:.o=.d)
-# Include the dependency files
+OBJS = $(SRC:$(SRCDIR)%.c=$(BUILD_DIR)%.o)
+DEPS = $(OBJ:.o=.d)
 
 # **************************************************************************** #
 # 							  Compilation flags								   #
 # **************************************************************************** #
 
 CC = gcc
-CFLAGS = -Wall -Wextra -Werror -O3# -g -g3 -fsanitize=address
+CFLAGS = -Wall -Wextra -Werror -O3 #-g -g3 -fsanitize=address
 LFLAGS = -lm -lft -lmlx -framework OpenGL -framework AppKit
-# Compilation flags for dependency generation
 DEP_FLAGS = -MMD -MP
 
 # **************************************************************************** #
@@ -85,21 +82,21 @@ WHITE = \033[0m
 # 							  	   Rules	    							   #
 # **************************************************************************** #
 
-all: start_compilation $(NAME) end_compilation
+all: makelibs
+	@$(MAKE) $(NAME)
 
-start_compilation:
-	@printf "\n$(YELLOW)Compiling...$(WHITE)\n"
-
-end_compilation:
+makelibs:	
+	@$(MAKE) -C $(LFT_PATH)
+	@$(MAKE) -C $(MLX_PATH)
+	
+-include $(DEPS)
+$(NAME): $(OBJS)
+	@printf "\n$(CYAN)Generating project executable...$(WHITE)\n"
+	@$(CC) $(CFLAGS) $(LFLAGS) $(OBJS) -L $(LFT_PATH) -L $(MLX_PATH) -o $(NAME)
 	@printf "$(GREEN)Compilation successful!$(WHITE)\n"
 
--include $(DEP)
-$(NAME): $(OBJ) $(LIBFT) $(MLX)
-	@printf "\n$(CYAN)Generating project executable...$(WHITE)\n"
-	@$(CC) $(CFLAGS) $(LFLAGS) $(OBJ) -L $(LFT_PATH) -L $(MLX_PATH) -o $(NAME)
-
-$(OBJDIR)%.o: $(SRCDIR)%.c
-	@mkdir -p $(OBJDIR)
+$(BUILD_DIR)%.o: $(SRCDIR)%.c
+	@mkdir -p $(BUILD_DIR)
 	@$(CC) $(CFLAGS) $(DEP_FLAGS) -I $(INCLUDES) -c $< -o $@
 
 $(LIBFT):
@@ -117,7 +114,7 @@ bonus: all
 clean: 
 	@printf "\n$(CYAN)Deleting object files...$(WHITE)\n"
 	@make clean -C $(LFT_PATH)
-	@rm -rf $(OBJDIR)
+	@rm -rf $(BUILD_DIR)
 	@find $(MLX_PATH) -name "*.o" -type f -delete
 	@printf "$(GREEN)Object files were deleted.$(WHITE)\n"
 
