@@ -6,7 +6,7 @@
 #    By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/01/16 09:43:15 by gdelvign          #+#    #+#              #
-#    Updated: 2024/01/18 14:29:09 by gdelvign         ###   ########.fr        #
+#    Updated: 2024/01/19 13:00:19 by gdelvign         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -65,7 +65,7 @@ DEPS = $(OBJS:.o=.d)
 # **************************************************************************** #
 
 CC = gcc
-CFLAGS = -Wall -Wextra -Werror -O3 #-g -g3 -fsanitize=address
+CFLAGS = -Wall -Wextra -Werror -O3 -ggdb3 -fsanitize=address
 LFLAGS = -lm -lft -lmlx -framework OpenGL -framework AppKit
 DEP_FLAGS = -MMD -MP
 
@@ -82,48 +82,43 @@ WHITE = \033[0m
 # 							  	   Rules	    							   #
 # **************************************************************************** #
 
-all: makelibs
-	@$(MAKE) $(NAME)
+all: $(NAME)
 
-makelibs:	
-	@$(MAKE) -C $(LFT_PATH)
-	@$(MAKE) -C $(MLX_PATH)
-	
 -include $(DEPS)
-$(NAME): $(OBJS)
-	@printf "\n$(CYAN)Generating project executable...$(WHITE)\n"
+$(NAME): $(OBJS) $(LFT_PATH)$(LIBFT) $(MLX_PATH)$(MLX)
+	@echo "\n$(CYAN)Generating project executable...$(WHITE)"
 	@$(CC) $(CFLAGS) $(LFLAGS) $(OBJS) -L $(LFT_PATH) -L $(MLX_PATH) -o $(NAME)
-	@printf "$(GREEN)Compilation successful!$(WHITE)\n"
+	@echo "$(GREEN)Compilation successful!$(WHITE)\n"
 
 $(BUILD_DIR)%.o: $(SRCDIR)%.c
 	@mkdir -p $(BUILD_DIR)
 	@$(CC) $(CFLAGS) $(DEP_FLAGS) -I $(INCLUDES) -c $< -o $@
 
-$(LIBFT):
-	@printf "\n$(CYAN)Generating Libft...$(WHITE)\n"
+$(LFT_PATH)$(LIBFT):
+	@echo "\n$(CYAN)Generating Libft...$(WHITE)"
 	@make -C $(LFT_PATH)
-	@printf "$(GREEN)Libft created!$(WHITE)\n"
+	@echo "$(GREEN)Libft created!$(WHITE)\n"
 
-$(MLX):
-	@printf "\n$(CYAN)Generating MiniLibX...$(WHITE)\n"
+$(MLX_PATH)$(MLX):
+	@echo "\n$(CYAN)Generating MiniLibX...$(WHITE)"
 	@make -C $(MLX_PATH)
-	@printf "$(GREEN)MiniLibX created!$(WHITE)\n"
+	@echo "$(GREEN)MiniLibX created!$(WHITE)\n"
 
 bonus: all
 
 clean: 
-	@printf "\n$(CYAN)Deleting object files...$(WHITE)\n"
+	@echo "\n$(CYAN)Deleting object files...$(WHITE)"
 	@make clean -C $(LFT_PATH)
 	@rm -rf $(BUILD_DIR)
 	@find $(MLX_PATH) -name "*.o" -type f -delete
-	@printf "$(GREEN)Object files were deleted.$(WHITE)\n"
+	@echo "$(GREEN)Object files were deleted.$(WHITE)"
 
 fclean: clean
-	@printf "\n$(CYAN)Cleaning all...$(WHITE)\n"
+	@echo "\n$(CYAN)Cleaning all...$(WHITE)"
 	@rm -f $(NAME)
 	@make fclean -C $(LFT_PATH)
 	@make clean -C $(MLX_PATH)
-	@printf "$(GREEN)$(NAME) was deleted.$(WHITE)"
+	@echo "$(GREEN)$(NAME) was deleted.$(WHITE)\n"
 
 re: fclean all
 

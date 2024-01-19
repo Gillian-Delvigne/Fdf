@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:06 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/16 14:59:07 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/19 12:11:46 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@
 and that you have rights to open it."
 # define ERR_READ "❌\033[0;31m Error reading the file."
 # define ERR_MEM "❌\033[0;31m Something went wrong with memory allocation."
-# define ERR_MAP "❌\033[0;31m Fdf file seems to be empty."
+# define ERR_MAP "❌\033[0;31m Fdf map file seems to be empty."
 
 // MACROS
 // margin of 1% minimum for map scaling
@@ -149,7 +149,7 @@ int		draw(t_mlx_data *data);
 void	fdf_init(t_mlx_data	*data);
 
 // Functions in parse_file.c
-void	parse_file(const char *file, t_mlx_data *data);
+int		parse_file(const char *file, t_mlx_data *data);
 
 // Functions in create_img.c
 void	create_img(t_mlx_data *data);

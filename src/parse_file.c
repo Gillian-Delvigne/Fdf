@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 13:45:23 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/15 14:11:43 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/19 12:08:45 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,7 @@ static void	fill_matrix(int row, t_mlx_data *data, char **values)
 }
 
 // Parse fdf file, create and populate matrix with values
-void	parse_file(const char *file, t_mlx_data *data)
+int	parse_file(const char *file, t_mlx_data *data)
 {
 	int		fd;
 	char	*line;
@@ -99,5 +99,5 @@ void	parse_file(const char *file, t_mlx_data *data)
 		free_values(values);
 		row++;
 	}
-	close(fd);
+	return (close(fd), data->map.rows);
 }

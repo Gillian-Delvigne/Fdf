@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/27 10:15:12 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/16 20:30:37 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/19 11:05:28 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,4 +74,3 @@ t_bool	is_valid_key(int keycode)
 		return (true);
 	return (false);
 }
-// test

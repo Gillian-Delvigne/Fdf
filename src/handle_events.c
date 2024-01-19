@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 15:22:16 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/16 14:58:47 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/19 12:16:19 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 
 int	transform(t_mlx_data *data)
 {
-	mlx_clear_window(data->mlx, data->win);
 	set_black(data);
 	if (mlx_loop_hook(data->mlx, &draw, data))
 		return (close_window(data));
@@ -71,19 +70,17 @@ int	handle_key_events(int keycode, t_mlx_data *data)
 
 int	handle_mouse_events(int button, int x, int y, t_mlx_data *data)
 {
+	(void)x;
+	(void)y;
 	if (button == ZOOM_OUT)
 	{
 		if (data->map.zoom > 1)
-		{
 			data->map.zoom -= ZOOM_STEP;
-			ft_printf("ZOOM OUT : %d\n", data->map.zoom);
-		}
 		transform(data);
 	}
 	if (button == ZOOM_IN)
 	{
 		data->map.zoom += ZOOM_STEP;
-		ft_printf("ZOOM IN : %d\n", data->map.zoom);
 		transform(data);
 	}
 	if (button == Z_DEFAULT)
@@ -91,7 +88,5 @@ int	handle_mouse_events(int button, int x, int y, t_mlx_data *data)
 		data->map.zoom = 1;
 		transform(data);
 	}
-	if (button == 1)
-		ft_printf("clicked (%d, %d)\n", y, x);
 	return (EXIT_SUCCESS);
 }

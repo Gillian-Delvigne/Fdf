@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:12 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/17 15:31:33 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/19 12:39:46 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,8 +59,6 @@ static void	map_to_img(t_mlx_data *data, t_map *map)
 	fill_points(map, data);
 	map->length = map->cols * map->rows;
 	i = 0;
-	if (data->map.length == 0)
-		throw_error(ERR_MAP, data);
 	if (map->rows == 1 && map->cols == 1)
 		put_1pixel(data, map);
 	else
@@ -96,7 +94,8 @@ int	main(int argc, char const *argv[])
 		throw_error(ERR_ARGS, &data);
 	fdf_init(&data);
 	map_init(argv[1], &data);
-	parse_file(argv[1], &data);
+	if (parse_file(argv[1], &data) == 0)
+		throw_error(ERR_MAP, &data);
 	create_img(&data);
 	mlx_hook(data.win, ON_KEYDOWN, 0, handle_key_events, &data);
 	mlx_hook(data.win, ON_MOUSEDOWN, 0, handle_mouse_events, &data);
