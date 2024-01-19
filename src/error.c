@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 12:14:35 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/19 14:22:07 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/19 17:24:00 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,12 +24,13 @@ static void	free_img(t_mlx_data *data, t_img *img)
 
 void	free_map(t_map *map)
 {
-	if (!map)
-		return ;
-	free_2d_array(map->mtx, map->rows);
-	free_2d_array(map->colors, map->rows);
-	free(map->points);
-	map->points = NULL;
+	if (map)
+	{
+		free_2d_array(map->mtx, map->rows);
+		free_2d_array(map->colors, map->rows);
+		free(map->points);
+		map->points = NULL;
+	}
 }
 
 void	throw_error(char *s, t_mlx_data *data)

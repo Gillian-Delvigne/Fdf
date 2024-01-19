@@ -6,7 +6,7 @@
 #    By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/01/16 09:43:15 by gdelvign          #+#    #+#              #
-#    Updated: 2024/01/19 14:30:39 by gdelvign         ###   ########.fr        #
+#    Updated: 2024/01/19 17:31:43 by gdelvign         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -65,7 +65,7 @@ DEPS = $(OBJS:.o=.d)
 # **************************************************************************** #
 
 CC = gcc
-CFLAGS = -Wall -Wextra -Werror -O3 #-ggdb3 -fsanitize=address
+CFLAGS = -Wall -Wextra -Werror -O0 -ggdb3 # -O3 -fsanitize=address
 LFLAGS = -lm -lft -lmlx -framework OpenGL -framework AppKit
 DEP_FLAGS = -MMD -MP
 

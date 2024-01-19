@@ -6,7 +6,7 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:12 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/19 14:39:10 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/19 17:28:26 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,9 +90,9 @@ int	main(int argc, char const *argv[])
 {
 	t_mlx_data	data;
 
+	fdf_init(&data);
 	if (argc != 2)
 		throw_error(ERR_ARGS, &data);
-	fdf_init(&data);
 	map_init(argv[1], &data);
 	if (parse_file(argv[1], &data) == 0)
 		throw_error(ERR_MAP, &data);
