@@ -6,13 +6,13 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/09 11:35:59 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/15 17:05:46 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/23 09:57:30 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/fdf.h"
 
-// Apply isometric projection to a unique point
+/* Applies isometric projection to a point, adjusting its coordinates */
 void	isometric_projection(t_point *point, float *z_scale)
 {
 	float	x;
@@ -28,6 +28,7 @@ void	isometric_projection(t_point *point, float *z_scale)
 	point->iso[Y] = (x + y) * sin(angle) - z;
 }
 
+/* Calculates the edges (min, max, and center) of a set of points */
 t_edges	calculate_edges(t_point *points, int length)
 {
 	t_edges	edges;
@@ -55,7 +56,7 @@ t_edges	calculate_edges(t_point *points, int length)
 	return (edges);
 }
 
-// Center map (all points) in the graphics window
+/* Adjusts the position of all points to center the map in the window */
 void	center_map(t_map *map, t_point *points, int win_width, int win_height)
 {
 	t_edges	edges;
@@ -72,6 +73,7 @@ void	center_map(t_map *map, t_point *points, int win_width, int win_height)
 	}
 }
 
+/* Calculates the scale factor needed to fit the map in the window */
 static float	calculate_scale(int win_width, int win_height,
 float *max, t_map *map)
 {
@@ -90,7 +92,7 @@ float *max, t_map *map)
 	return (scale);
 }
 
-// Scale the map to fit the graphic window
+/* Scales all points in the map to fit within the graphics window */
 void	scale_map(t_map *map, t_point *points, int win_width, int win_height)
 {
 	float	max[2];

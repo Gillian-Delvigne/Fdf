@@ -6,12 +6,13 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 12:14:35 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/19 17:24:00 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/23 09:39:54 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/fdf.h"
 
+/* Frees the MLX image and resets the pointers in the t_img structure */
 static void	free_img(t_mlx_data *data, t_img *img)
 {
 	if (img->mlx_img)
@@ -22,6 +23,7 @@ static void	free_img(t_mlx_data *data, t_img *img)
 	}
 }
 
+/* Frees all memory allocated for the map, including the 2D arrays and points */
 void	free_map(t_map *map)
 {
 	if (map)
@@ -33,6 +35,7 @@ void	free_map(t_map *map)
 	}
 }
 
+/* Handles errors by freeing all allocated resources and exiting the program */
 void	throw_error(char *s, t_mlx_data *data)
 {
 	if (data->win)
@@ -44,6 +47,8 @@ void	throw_error(char *s, t_mlx_data *data)
 	exit(EXIT_FAILURE);
 }
 
+/* Extended error handling for parsing errors, 
+including freeing of additional buffers */
 void	throw_error_parsing(char *s, t_mlx_data *data,
 char	**values, char	*line)
 {

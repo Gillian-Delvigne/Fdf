@@ -6,12 +6,14 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/09 12:49:29 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/13 21:57:39 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/23 10:00:59 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/fdf.h"
 
+/* Places a pixel on the image at the specified coordinates 
+with the given color */
 void	img_pix_put(t_img *img, int x, int y, int color)
 {
 	char	*pxl;
@@ -23,6 +25,7 @@ void	img_pix_put(t_img *img, int x, int y, int color)
 	}
 }
 
+/* Draws a line between two points on the image using Bresenham's algorithm */
 static void	draw_line(t_mlx_data *data, t_point start, t_point end)
 {
 	t_pixel	pxl;
@@ -51,17 +54,20 @@ static void	draw_line(t_mlx_data *data, t_point start, t_point end)
 	}
 }
 
+/* Draws a horizontal line from a point to the point directly to its right */
 static void	draw_line_to_right(t_mlx_data *data, t_point *points, int idx)
 {
 	draw_line(data, points[idx], points[idx + 1]);
 }
 
+/* Draws a vertical line from a point to the point directly below it */
 static void	draw_line_to_bottom(t_mlx_data *data, t_point *points,
 	int idx, int cols)
 {
 	draw_line(data, points[idx], points[idx + cols]);
 }
 
+/* Iterates over all points in the map to draw lines between them */
 void	draw_map_lines(t_mlx_data *data, t_point *points, int cols, int rows)
 {
 	int	x;

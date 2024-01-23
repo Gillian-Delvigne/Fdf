@@ -6,12 +6,13 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 15:22:16 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/19 12:16:19 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/23 09:45:26 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/fdf.h"
 
+/* Applies transformations to the map and restarts the drawing loop */
 int	transform(t_mlx_data *data)
 {
 	set_black(data);
@@ -20,13 +21,14 @@ int	transform(t_mlx_data *data)
 	return (EXIT_SUCCESS);
 }
 
+/* Closes the MLX window and frees all allocated resources */
 int	close_window(t_mlx_data *data)
 {
 	mlx_destroy_image(data->mlx, data->img.mlx_img);
 	mlx_destroy_window(data->mlx, data->win);
 	free_map(&data->map);
 	free(data->mlx);
-	exit(1);
+	exit(EXIT_SUCCESS);
 }
 
 static void	handle_rotations(int keycode, t_mlx_data *data)
@@ -42,6 +44,7 @@ static void	handle_rotations(int keycode, t_mlx_data *data)
 	transform(data);
 }
 
+/* Handles rotations of the map based on key press events */
 int	handle_key_events(int keycode, t_mlx_data *data)
 {
 	if (keycode == ESC)
@@ -68,6 +71,7 @@ int	handle_key_events(int keycode, t_mlx_data *data)
 	return (EXIT_SUCCESS);
 }
 
+/* Handles key events for zoom */
 int	handle_mouse_events(int button, int x, int y, t_mlx_data *data)
 {
 	(void)x;

@@ -6,12 +6,14 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/20 10:38:12 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/19 17:28:26 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/23 09:32:45 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/fdf.h"
 
+/* Allocates and fills the points array with coordinates 
+and colors from the map */
 static int	fill_points(t_map *map, t_mlx_data *data)
 {
 	int	x;
@@ -40,6 +42,8 @@ static int	fill_points(t_map *map, t_mlx_data *data)
 	return (EXIT_SUCCESS);
 }
 
+/* Places a single pixel on the image at the center 
+with a specified or default color */
 static void	put_1pixel(t_mlx_data *data, t_map *map)
 {
 	int	color;
@@ -51,7 +55,7 @@ static void	put_1pixel(t_mlx_data *data, t_map *map)
 	img_pix_put(&data->img, WIN_WIDTH / 2, WIN_HEIGHT / 2, color);
 }
 
-// Draw the map on the image 
+/* Converts map coordinates to image pixels and draws the map */
 static void	map_to_img(t_mlx_data *data, t_map *map)
 {
 	int	i;
@@ -77,6 +81,7 @@ static void	map_to_img(t_mlx_data *data, t_map *map)
 	map->points = NULL;
 }
 
+/* Draws the map on the window and updates the window */
 int	draw(t_mlx_data *data)
 {
 	if (!data->win)
@@ -86,6 +91,8 @@ int	draw(t_mlx_data *data)
 	return (EXIT_SUCCESS);
 }
 
+/* Main entry point of the program, initializes 
+and runs the FDF visualization */
 int	main(int argc, char const *argv[])
 {
 	t_mlx_data	data;

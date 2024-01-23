@@ -6,13 +6,14 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 13:45:23 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/19 12:08:45 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/23 09:48:10 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/fdf.h"
 
-// Shorten the open file process
+/* Opens a file for reading and handles errors 
+if the file cannot be opened */
 static int	open_file(const char *file, t_mlx_data *data)
 {
 	int	fd;
@@ -23,7 +24,7 @@ static int	open_file(const char *file, t_mlx_data *data)
 	return (fd);
 }
 
-// Trim end of line from spaces or \n
+/* Trims trailing spaces or newline characters from a string */
 static void	trim_line(char *line)
 {
 	size_t	len;
@@ -36,7 +37,7 @@ static void	trim_line(char *line)
 	line[len + 1] = '\0';
 }
 
-// Define which color for a point
+/* Assigns a color based on the Z value of a point */
 static void	define_color(int *color, int z_value)
 {
 	if (z_value == 0)
@@ -47,7 +48,7 @@ static void	define_color(int *color, int z_value)
 		*(color) = C_DOWN;
 }
 
-// Fill Map matrix with all values
+/* Populates a single row of the map matrix with values from the file */
 static void	fill_matrix(int row, t_mlx_data *data, char **values)
 {
 	int		col;
@@ -72,7 +73,7 @@ static void	fill_matrix(int row, t_mlx_data *data, char **values)
 	}
 }
 
-// Parse fdf file, create and populate matrix with values
+/* Reads the FDF file and populates the map's matrix and colors arrays */
 int	parse_file(const char *file, t_mlx_data *data)
 {
 	int		fd;

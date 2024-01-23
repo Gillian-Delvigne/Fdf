@@ -6,12 +6,13 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/11 11:56:23 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/16 16:14:38 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/23 09:53:56 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/fdf.h"
 
+/* Applies rotation around the X-axis to a point based on a given angle */
 void	rotate_x(t_point *point, double theta, t_edges *edges)
 {
 	double	y_new;
@@ -25,6 +26,7 @@ void	rotate_x(t_point *point, double theta, t_edges *edges)
 	point->iso[Z] = z_new + edges->center[Z];
 }
 
+/* Applies rotation around the Y-axis to a point based on a given angle */
 void	rotate_y(t_point *point, double theta, t_edges *edges)
 {
 	double	x_new;
@@ -38,6 +40,7 @@ void	rotate_y(t_point *point, double theta, t_edges *edges)
 	point->iso[Z] = z_new + edges->center[Z];
 }
 
+/* Applies rotations to all points in the map along the X and Y axes */
 void	rotate(t_map *map)
 {
 	t_edges	edges;
@@ -52,6 +55,7 @@ void	rotate(t_map *map)
 	}
 }
 
+/* Translates the map based on arrow key inputs for movement */
 void	translate(int keycode, t_mlx_data *data)
 {
 	if (keycode == ARROW_LEFT)

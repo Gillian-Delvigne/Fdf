@@ -6,17 +6,21 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/09 11:27:15 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/17 10:31:43 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/23 10:05:05 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/fdf.h"
 
+/* Calculates the color saturation based on the start 
+and end colors and percentage */
 int	get_col_sat(int start, int end, double percentage)
 {
 	return ((int)((1 - percentage) * start + percentage * end));
 }
 
+/* Calculates the percentage of the current position 
+between start and end points */
 double	percent(int start, int end, int current)
 {
 	double	placement;
@@ -30,6 +34,9 @@ double	percent(int start, int end, int current)
 		return (placement / distance);
 }
 
+/* Interpolates between two colors based on a percentage.
+Breaks down the colors into RGB components 
+and interpolates each component */
 int	interpolate_color(int start_color, int end_color, double percentage)
 {
 	int	red;
@@ -44,6 +51,7 @@ int	interpolate_color(int start_color, int end_color, double percentage)
 	return ((red << 16) | (green << 8) | blue);
 }
 
+/* Sets the entire image to black by iterating over each pixel */
 void	set_black(t_mlx_data *data)
 {
 	int	x;

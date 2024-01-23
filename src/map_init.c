@@ -6,12 +6,13 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 12:32:38 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/16 14:58:14 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/23 09:50:50 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/fdf.h"
 
+/* Initializes default parameters for the map */
 void	map_params(t_mlx_data *data)
 {
 	data->map.z_scale = 1;
@@ -22,6 +23,8 @@ void	map_params(t_mlx_data *data)
 	data->map.theta_y = 0;
 }
 
+/* Initializes the map structure by setting its dimensions 
+and default parameters */
 void	map_init(const char *file, t_mlx_data *data)
 {
 	int			fd;

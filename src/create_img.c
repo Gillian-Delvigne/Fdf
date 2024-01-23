@@ -6,12 +6,13 @@
 /*   By: gdelvign <gdelvign@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 15:15:24 by gdelvign          #+#    #+#             */
-/*   Updated: 2024/01/12 14:36:39 by gdelvign         ###   ########.fr       */
+/*   Updated: 2024/01/23 10:01:45 by gdelvign         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/fdf.h"
 
+/* Initializes a new image in memory using MLX and stores its address */
 void	create_img(t_mlx_data *data)
 {
 	data->img.mlx_img = mlx_new_image(data->mlx, WIN_WIDTH, WIN_HEIGHT);
